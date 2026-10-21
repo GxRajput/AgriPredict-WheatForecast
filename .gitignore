@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Logs and temporary files
+*.tmp
+Tests/_tmp/
+
+# Editor/OS files
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
