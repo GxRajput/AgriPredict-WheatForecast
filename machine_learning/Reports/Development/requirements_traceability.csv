@@ -1,0 +1,57 @@
+requirement_id,requirement,implementation,evidence,status
+R01,New independent project folder,SETUP: G:\Machine Learning Model\AgriPredict_WheatForecast_ML,README.md; PROJECT_CONTEXT.md,DONE
+R02,Do not touch old project E:\Wheat_Price_Prediction_Layyah,old path never accessed,no files touched,DONE
+R03,FreeBuff not a runtime dependency,nothing imports .freebuff,Reports/Testing/freebuff_independence_test.json,DONE
+R04,Clean-copy independence test,Scripts/freebuff_independence_test.py,all 11 steps PASS,DONE
+R05,Only Python and JavaScript/JSX,Python code + JS/JSX demo,Android_Integration/,DONE
+R06,No TypeScript,no .ts/.tsx files,project tree,DONE
+R07,SQLite persistent storage,Shared/db.py 22 tables,Database/agripredict_wheat.db,DONE
+R08,Genuine historical collection,amis_collector.py,Reports/Data/source_registry.json,DONE (partial range)
+R09,No fabricated prices,quality checks and genuine targets,quality_problems.csv,DONE
+R10,Wheat only and Layyah only,_check_scope in API + market 16 filters,Tests/test_api.py,DONE
+R11,Unit PKR per 40 kg,conversion x0.4,data dictionary doc 04,DONE
+R12,Search 2001-2026,AMIS archive starts 2007 for Layyah,coverage report DOCUMENTED LIMIT
+R13,Targets 7 and 30 days only,unsupported horizon 400,Tests + API smoke test,DONE
+R14,Supporting markets stored separately,tables and collector support,source registry,DONE (none collected yet)
+R15,Preprocessing pipeline,preprocess.py,Reports/Data/*,DONE
+R16,Outlier analysis,6 quality rules,8 quarantined quotes,DONE
+R17,EDA,eda.py,Machine_Learning/EDA/,DONE
+R18,Feature engineering,26 features,build_features.py,DONE
+R19,Leakage prevention,future-price unit test,Tests/test_features_ml.py,DONE
+R20,Three model families,Ridge/HistGB/ExtraTrees,train.py,DONE
+R21,Baselines,naive and median ratio,validation_results.json,DONE
+R22,Model research and rejection reasons,doc 07,Documentation/07_model_research_and_selection.md,DONE
+R23,Chronological splits,182/12/15,split_metadata.json,DONE
+R24,Hyperparameter tuning,grids in train.py,Logs/train_run.log,DONE
+R25,Validation selection locked before test,train.py logic,production_config.json,DONE
+R26,7-day metrics,MAE 96.50 MAPE 2.33%,test_metrics.json,DONE
+R27,30-day metrics,MAE 486.44 MAPE 10.05%,test_metrics.json,DONE
+R28,Path and lead-day evaluation,geometric path + backtest,path_metrics.json,DONE
+R29,Forecast engine with intervals,predict.py,forecast_7day_latest.json; forecast_30day_latest.json,DONE
+R30,Error codes and freshness,ForecastError + warnings,predict.py; API tests,DONE
+R31,Explainable AI EN + UR,explain.py,Reports/Models/explanation_latest.md,DONE
+R32,Daily automatic data collection,daily_update.py,RUN_DAILY_UPDATE.bat,DONE (manual run)
+R33,Scheduled daily task,Deployment XML + guide,Deployment/TASK_SCHEDULER_SETUP.md,NOT INSTALLED
+R34,Continuous learning and retraining,monitor + conditional retrain,Tests/test_automation.py,DONE (code)
+R35,Champion/challenger and rollback,admin rollback + archive,Documentation/15_...,DONE (code)
+R36,FastAPI service,10 public endpoints,Prediction_Service/app.py; smoke test,DONE
+R37,Protected admin operations,X-Admin-Token,503 without token verified,DONE
+R38,React Native JS/JSX demo,Android_Integration/,Documentation/13_...,DONE (source)
+R39,Windows launchers,11 .bat files,project root,DONE
+R40,20-option main menu,main.py,menu output,DONE
+R41,Optional EXE,evaluated not built,Documentation/14_windows_usage_and_exe.md,NOT DONE
+R42,Automated tests,33 pytest tests,pytest_summary.json,DONE
+R43,Security review,doc 16,Documentation/16_backup_restore_security.md,DONE
+R44,Documentation set,Documentation/ + final reports,DONE
+R45,Study notes,STUDY_NOTES.md,DONE
+R46,100 viva Q&A,VIVA_100_QA.md,DONE
+R47,Quick revision,VIVA_QUICK_REVISION.md,DONE
+R48,23 diagrams,architecture.md,Reports/Diagrams/architecture.md,DONE
+R49,Insufficient-data behaviour,MODEL_NOT_AVAILABLE and INSUFFICIENT_VERIFIED_DATA,Tests + predict.py,DONE
+R50,Release packages,Releases/ zips + checksums,Releases/SHA256SUMS.txt,DONE
+R51,Final reports,FINAL_* files,project root,DONE
+R52,User actions list,USER_ACTIONS_REQUIRED.md,DONE
+R53,Project state files,Reports/Development/*,DONE
+R54,Git checkpoints,local commits,git log,DONE
+R55,No external publishing or purchases,none performed,project history,DONE
+R56,Weather/economic features,tables only,empty tables,DOCUMENTED LIMIT

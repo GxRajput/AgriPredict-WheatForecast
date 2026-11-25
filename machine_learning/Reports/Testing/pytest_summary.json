@@ -1,0 +1,23 @@
+{
+  "run_at": "2026-12-29T17:19:00+05:00",
+  "command": "G:\\Machine Learning Model\\AgriPredict_WheatForecast_ML\\.venv\\Scripts\\python.exe -m pytest -q Tests",
+  "exit_code": 0,
+  "status": "PASS",
+  "tail": [
+    "          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).",
+    "          ",
+    "    @app.on_event(\"startup\")",
+    "",
+    "Tests/test_api.py::test_health",
+    "  G:\\Machine Learning Model\\AgriPredict_WheatForecast_ML\\.venv\\lib\\site-packages\\fastapi\\applications.py:4723: DeprecationWarning: ",
+    "          on_event is deprecated, use lifespan event handlers instead.",
+    "  ",
+    "          Read more about it in the",
+    "          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).",
+    "          ",
+    "    return self.router.on_event(event_type)  # ty: ignore[deprecated]",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "33 passed, 4 warnings in 3.42s"
+  ]
+}

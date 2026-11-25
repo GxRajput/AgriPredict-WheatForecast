@@ -1,0 +1,20 @@
+obs_date,problem_type,description,severity
+2007-05-26,min_greater_than_max,price_40kg=430.0 flagged min_greater_than_max (prev_obs=430.0),medium
+2007-05-28,min_greater_than_max,price_40kg=430.0 flagged min_greater_than_max (prev_obs=430.0),medium
+2007-05-29,min_greater_than_max,price_40kg=430.0 flagged min_greater_than_max (prev_obs=430.0),medium
+2007-05-30,min_greater_than_max,price_40kg=430.0 flagged min_greater_than_max (prev_obs=430.0),medium
+2019-01-01,suspect_jump_vs_recent_median,price_40kg=1280.0 flagged suspect_jump_vs_recent_median (prev_obs=440.0),high
+2019-01-01,single_day_change_over_100pct,price_40kg=1280.0 flagged single_day_change_over_100pct (prev_obs=440.0),medium
+2019-01-02,suspect_jump_vs_recent_median,price_40kg=1280.0 flagged suspect_jump_vs_recent_median (prev_obs=1280.0),high
+2019-01-03,suspect_jump_vs_recent_median,price_40kg=1280.0 flagged suspect_jump_vs_recent_median (prev_obs=1280.0),high
+2026-06-25,suspect_jump_vs_recent_median,price_40kg=3660.0 flagged suspect_jump_vs_recent_median (prev_obs=1170.0),high
+2026-06-25,single_day_change_over_100pct,price_40kg=3660.0 flagged single_day_change_over_100pct (prev_obs=1170.0),medium
+2026-06-27,suspect_jump_vs_recent_median,price_40kg=3660.0 flagged suspect_jump_vs_recent_median (prev_obs=3660.0),high
+2026-06-29,suspect_jump_vs_recent_median,price_40kg=8500.0 flagged suspect_jump_vs_recent_median (prev_obs=3660.0),high
+2026-06-29,single_day_change_over_100pct,price_40kg=8500.0 flagged single_day_change_over_100pct (prev_obs=3660.0),medium
+2026-11-12,suspect_jump_vs_recent_median,price_40kg=16400.0 flagged suspect_jump_vs_recent_median (prev_obs=4800.0),high
+2026-11-12,single_day_change_over_100pct,price_40kg=16400.0 flagged single_day_change_over_100pct (prev_obs=4800.0),medium
+2026-06-25,suspect_local_median_jump,price_40kg=3660.0 vs centred neighbourhood median 8500.0 (ratio 0.43); quarantined as suspect entry,high
+2026-06-29,suspect_local_median_jump,price_40kg=8500.0 vs centred neighbourhood median 3660.0 (ratio 2.32); quarantined as suspect entry,high
+2026-06-30,suspect_local_median_jump,price_40kg=8500.0 vs centred neighbourhood median 3660.0 (ratio 2.32); quarantined as suspect entry,high
+2026-11-12,suspect_local_median_jump,price_40kg=16400.0 vs centred neighbourhood median 5530.0 (ratio 2.97); quarantined as suspect entry,high

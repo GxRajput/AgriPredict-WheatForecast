@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-30T12:57:13+05:00",
+  "reconciliation": {
+    "matched": 0
+  },
+  "forecast_error_metrics": {
+    "n_evaluated": 0,
+    "by_horizon": {}
+  },
+  "drift": {
+    "latest_observation": "2026-12-29",
+    "days_since_latest_observation": 1,
+    "recent_30_obs_mean": 5169.0,
+    "older_mean": 1024.24,
+    "level_shift_z_score": 10.959,
+    "validation_MAE_reference": {
+      "h7": 211.987,
+      "h30": 98.847
+    },
+    "observations_total": 242
+  },
+  "retrain_decision": {
+    "should_retrain": true,
+    "reasons": [
+      "price level shift z-score 10.959"
+    ],
+    "new_observations_since_training": 0
+  },
+  "data_quality_problems": 19
+}

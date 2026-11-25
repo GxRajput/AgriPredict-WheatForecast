@@ -1,0 +1,31 @@
+{
+  "project_name": "AgriPredict Wheat Forecast ML",
+  "academic_title": "Wheat Price Prediction Using Machine Learning for Layyah Mandi, District Layyah, Punjab, Pakistan",
+  "target": {
+    "crop": "Wheat",
+    "market": "Layyah Mandi",
+    "district": "Layyah",
+    "province": "Punjab",
+    "country": "Pakistan",
+    "currency": "PKR",
+    "unit": "PKR per 40 kg",
+    "price_definition": "AMIS fair quality price (FQP, modal wholesale auction price)"
+  },
+  "horizons_days": [7, 30],
+  "source": {
+    "primary": "amis_punjab_web",
+    "url": "http://www.amis.pk/ViewPrices.aspx?searchType=1&commodityId=16",
+    "market_id": 16,
+    "commodity_id": 1,
+    "unit_original": "PKR per 100 kg",
+    "conversion_to_40kg": 0.4
+  },
+  "models": {
+    "baseline": "naive_last_price + seasonal_naive_7",
+    "model_01": "Ridge Regression (linear regression family, lag/rolling/calendar features)",
+    "model_02": "HistGradientBoostingRegressor (gradient boosting family)",
+    "model_03": "SARIMAX(1,1,1) on daily log price (statistical time-series family)"
+  },
+  "splits": {"test_days": 180, "validation_days": 180, "embargo_days": 45},
+  "random_seed": 42
+}

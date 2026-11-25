@@ -1,0 +1,11 @@
+{
+  "ridge_alphas": [0.1, 1.0, 10.0, 100.0],
+  "histgb_grid": [
+    {"max_iter": 300, "learning_rate": 0.05, "max_depth": 4, "l2_regularization": 1.0},
+    {"max_iter": 500, "learning_rate": 0.03, "max_depth": 3, "l2_regularization": 1.0},
+    {"max_iter": 300, "learning_rate": 0.05, "max_depth": 6, "l2_regularization": 2.0}
+  ],
+  "sarimax": {"order": [1, 1, 1], "trend": "n", "series": "daily log carry-forward price"},
+  "selection": "lowest validation MAE per horizon (7 and 30 days); locked before test evaluation",
+  "interval": "95% normal interval from validation residual standard deviation"
+}

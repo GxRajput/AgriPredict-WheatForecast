@@ -1,0 +1,2 @@
+# Research / training dependencies (includes core)
+-r requirements.txt

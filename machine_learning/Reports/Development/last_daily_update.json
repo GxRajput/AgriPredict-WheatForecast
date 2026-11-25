@@ -1,0 +1,84 @@
+{
+  "started_at": "2026-12-30T12:56:46+05:00",
+  "steps": {
+    "collection": {
+      "amis": {
+        "requests": 8,
+        "added": 0,
+        "skipped": 0,
+        "errors": 0,
+        "has_data": 0
+      },
+      "agribazaar": {
+        "rows": 9,
+        "added": 0,
+        "skipped_amis": 0,
+        "updated": 0,
+        "latest_date": "2026-12-29",
+        "latest_price_40kg": 6280.0
+      }
+    },
+    "preprocessing": {
+      "raw": 250,
+      "valid": 242,
+      "flagged": 8,
+      "first": "2007-05-09",
+      "latest": "2026-12-29"
+    },
+    "features": {
+      "rows": 242
+    },
+    "forecasts": {
+      "7": {
+        "status": "OK",
+        "trend": "increasing",
+        "latest_actual_date": "2026-12-29",
+        "first_forecast_date": "2026-12-31",
+        "last_forecast_date": "2027-01-06"
+      },
+      "30": {
+        "status": "OK",
+        "trend": "increasing",
+        "latest_actual_date": "2026-12-29",
+        "first_forecast_date": "2026-12-31",
+        "last_forecast_date": "2027-01-29"
+      }
+    },
+    "monitor": {
+      "n_evaluated": 0,
+      "retrain_trigger": true
+    },
+    "retrain": {
+      "status": "TRAINED",
+      "promoted": true,
+      "details": {
+        "old": {
+          "h7": 73.362,
+          "h30": 97.112
+        },
+        "new": {
+          "h7": 73.362,
+          "h30": 97.112
+        },
+        "better_horizons": [
+          "h7",
+          "h30"
+        ],
+        "promoted": true
+      },
+      "archive_tag": "model-20261230-125503_20261230_125713"
+    },
+    "explanation": {
+      "status": "updated"
+    }
+  },
+  "new_data": {
+    "new_data_found": false,
+    "latest_before": "2026-12-29",
+    "latest_after": "2026-12-29",
+    "valid_count_before": 242,
+    "valid_count_after": 242
+  },
+  "status": "completed",
+  "finished_at": "2026-12-30T12:57:57+05:00"
+}

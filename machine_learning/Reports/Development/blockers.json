@@ -1,0 +1,55 @@
+{
+  "updated_at": "2026-12-29T17:40:00+05:00",
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "title": "Full AMIS history not collected",
+      "type": "external_source",
+      "impact": "Dataset covers 233 verified observations (2007, 2019, 2026 blocks) instead of the full 2007-2026 range.",
+      "cause": "AMIS Punjab responds in 2-6 seconds per date and intermittently returns 503/timeouts under sustained requests; parallel requests made it worse.",
+      "workaround": "Sequential collector with checkpointing; resume in sessions.",
+      "next_action": "Run amis_collector.py --reverse in sessions, then rerun pipeline.",
+      "owner": "user"
+    },
+    {
+      "id": "BLK-02",
+      "title": "No independent second source for cross-confirmation",
+      "type": "credentials",
+      "impact": "All observations are verified_single_source.",
+      "cause": "PakDataHub needs an API key (free tier limited, full history paid).",
+      "workaround": "Raw quotes kept with hashes and audit trail; quality rules applied.",
+      "next_action": "Optional: get a PakDataHub key and run the importer.",
+      "owner": "user"
+    },
+    {
+      "id": "BLK-03",
+      "title": "No Layyah daily data before 2007-05-09",
+      "type": "source_coverage",
+      "impact": "Search window 2001-2007 cannot be fulfilled for Layyah.",
+      "cause": "AMIS 1991-2007 historical report covers only 5 major cities and excludes Layyah; no accessible official daily archive found.",
+      "workaround": "Documented in coverage report; no fabricated data.",
+      "next_action": "Accept as a documented limitation or find a physical/archival bulletin.",
+      "owner": "user"
+    },
+    {
+      "id": "BLK-04",
+      "title": "Jupyter and Colab notebooks not executed after the final feature redesign",
+      "type": "execution",
+      "impact": "Notebook outputs are stale or absent.",
+      "cause": "Time was used for the final pipeline, tests and documentation.",
+      "workaround": "All steps are available as scripts and were run directly.",
+      "next_action": "Run notebooks in VS Code / Colab.",
+      "owner": "user"
+    },
+    {
+      "id": "BLK-05",
+      "title": "Task Scheduler, EXE, Android build and cloud deployment not executed",
+      "type": "authorisation_and_environment",
+      "impact": "Only local manual/manual-scheduled use is verified.",
+      "cause": "Scheduled tasks change the user's system; cloud deployment needs approval and accounts; no Android build environment was installed.",
+      "workaround": "Files, scripts and guides are ready.",
+      "next_action": "User decides and executes with the provided guides.",
+      "owner": "user"
+    }
+  ]
+}

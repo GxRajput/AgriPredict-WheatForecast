@@ -1,0 +1,441 @@
+{
+  "selected_models": {
+    "h7": "gradient_boosting",
+    "h30": "gradient_boosting"
+  },
+  "selected_labels": {
+    "h7": "Gradient Boosting",
+    "h30": "Gradient Boosting"
+  },
+  "trained_at": "2026-12-30T12:57:56+05:00",
+  "data_through": "2026-12-29",
+  "training_period": {
+    "start": "2007-05-09",
+    "end": "2026-09-08"
+  },
+  "test_period": {
+    "start": "2026-09-09",
+    "end": "2026-09-26",
+    "calendar_days": 18,
+    "observed": 15
+  },
+  "features": [
+    "obs_lag_1",
+    "obs_lag_2",
+    "obs_lag_3",
+    "obs_lag_4",
+    "obs_lag_5",
+    "roll_ret_mean_3",
+    "roll_ret_std_3",
+    "roll_ret_mean_5",
+    "roll_ret_std_5",
+    "roll_ret_std_10",
+    "price_vs_mean_5",
+    "price_vs_mean_10",
+    "high_5",
+    "low_5",
+    "momentum_5",
+    "momentum_10",
+    "range_pct_5",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos",
+    "quarter",
+    "is_rabi_sowing",
+    "is_rabi_harvest",
+    "days_since_prev_obs",
+    "last_quantity"
+  ],
+  "test_metrics": {
+    "h7": {
+      "n": 15,
+      "MAE": 93.726,
+      "MSE": 14509.962,
+      "RMSE": 120.457,
+      "MAPE_pct": 2.241,
+      "sMAPE_pct": 2.22,
+      "WAPE_pct": 2.222,
+      "R2": -0.533,
+      "Directional_Accuracy_pct": 14.29,
+      "Mean_Forecast_Bias": 18.949
+    },
+    "h30": {
+      "n": 15,
+      "MAE": 431.673,
+      "MSE": 206828.534,
+      "RMSE": 454.784,
+      "MAPE_pct": 8.921,
+      "sMAPE_pct": 9.387,
+      "WAPE_pct": 8.931,
+      "R2": -104.7646,
+      "Directional_Accuracy_pct": 35.71,
+      "Mean_Forecast_Bias": -431.673
+    }
+  },
+  "top_models": {
+    "h7": [
+      {
+        "rank": 1,
+        "model": "gradient_boosting",
+        "label": "Gradient Boosting",
+        "cv_MAE": 73.362,
+        "validation_MAE": 211.987,
+        "params": {
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "max_depth": 2
+        }
+      },
+      {
+        "rank": 2,
+        "model": "bagging",
+        "label": "Bagging Regressor",
+        "cv_MAE": 73.772,
+        "validation_MAE": 215.171,
+        "params": {
+          "n_estimators": 200,
+          "max_samples": 1.0
+        }
+      },
+      {
+        "rank": 3,
+        "model": "random_forest",
+        "label": "Random Forest",
+        "cv_MAE": 74.844,
+        "validation_MAE": 214.547,
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 2
+        }
+      }
+    ],
+    "h30": [
+      {
+        "rank": 1,
+        "model": "gradient_boosting",
+        "label": "Gradient Boosting",
+        "cv_MAE": 97.112,
+        "validation_MAE": 98.847,
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 3
+        }
+      },
+      {
+        "rank": 2,
+        "model": "bagging",
+        "label": "Bagging Regressor",
+        "cv_MAE": 103.107,
+        "validation_MAE": 134.858,
+        "params": {
+          "n_estimators": 200,
+          "max_samples": 0.7
+        }
+      },
+      {
+        "rank": 3,
+        "model": "hist_gradient_boosting",
+        "label": "Hist Gradient Boosting",
+        "cv_MAE": 103.419,
+        "validation_MAE": 125.733,
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "l2_regularization": 2.0
+        }
+      }
+    ]
+  },
+  "validation_comparison": {
+    "h7": {
+      "naive_last_price": {
+        "label": "Naive (last price stays flat)",
+        "validation_MAE": 243.333,
+        "cv_MAE": 69.386,
+        "test_MAE": 146.667
+      },
+      "median_ratio": {
+        "label": "Median historical change",
+        "validation_MAE": 243.333,
+        "cv_MAE": 69.386,
+        "test_MAE": 146.667
+      },
+      "ridge": {
+        "label": "Ridge Regression",
+        "validation_MAE": 165.412,
+        "cv_MAE": 90.734,
+        "test_MAE": 105.873
+      },
+      "lasso": {
+        "label": "Lasso Regression",
+        "validation_MAE": 167.687,
+        "cv_MAE": 113.644,
+        "test_MAE": 108.609
+      },
+      "elastic_net": {
+        "label": "Elastic Net",
+        "validation_MAE": 164.637,
+        "cv_MAE": 96.523,
+        "test_MAE": 108.745
+      },
+      "bayesian_ridge": {
+        "label": "Bayesian Ridge",
+        "validation_MAE": 168.822,
+        "cv_MAE": 85.254,
+        "test_MAE": 107.049
+      },
+      "ard": {
+        "label": "Automatic Relevance Determination",
+        "validation_MAE": 248.75,
+        "cv_MAE": 93.181,
+        "test_MAE": 146.003
+      },
+      "linear_regression": {
+        "label": "Linear Regression",
+        "validation_MAE": 222.635,
+        "cv_MAE": 166.581,
+        "test_MAE": 108.639
+      },
+      "huber": {
+        "label": "Huber Regressor (robust linear)",
+        "validation_MAE": 218.075,
+        "cv_MAE": 173.343,
+        "test_MAE": 115.35
+      },
+      "sgd": {
+        "label": "Stochastic Gradient Descent",
+        "validation_MAE": 197.367,
+        "cv_MAE": 116.31,
+        "test_MAE": 118.622
+      },
+      "pls": {
+        "label": "Partial Least Squares",
+        "validation_MAE": 160.69,
+        "cv_MAE": 94.99,
+        "test_MAE": 123.845
+      },
+      "svr": {
+        "label": "Support Vector Regression (RBF)",
+        "validation_MAE": 224.304,
+        "cv_MAE": 104.198,
+        "test_MAE": 133.705
+      },
+      "kernel_ridge": {
+        "label": "Kernel Ridge (RBF)",
+        "validation_MAE": 352.238,
+        "cv_MAE": 189.048,
+        "test_MAE": 386.646
+      },
+      "gaussian_process": {
+        "label": "Gaussian Process",
+        "validation_MAE": 244.588,
+        "cv_MAE": 81.295,
+        "test_MAE": 140.948
+      },
+      "knn": {
+        "label": "K-Nearest Neighbours",
+        "validation_MAE": 201.601,
+        "cv_MAE": 106.534,
+        "test_MAE": 130.638
+      },
+      "decision_tree": {
+        "label": "Decision Tree",
+        "validation_MAE": 242.26,
+        "cv_MAE": 77.115,
+        "test_MAE": 160.449
+      },
+      "random_forest": {
+        "label": "Random Forest",
+        "validation_MAE": 214.547,
+        "cv_MAE": 74.844,
+        "test_MAE": 126.282
+      },
+      "extra_trees": {
+        "label": "Extra Trees",
+        "validation_MAE": 202.547,
+        "cv_MAE": 97.787,
+        "test_MAE": 175.097
+      },
+      "bagging": {
+        "label": "Bagging Regressor",
+        "validation_MAE": 215.171,
+        "cv_MAE": 73.772,
+        "test_MAE": 117.616
+      },
+      "adaboost": {
+        "label": "AdaBoost",
+        "validation_MAE": 210.615,
+        "cv_MAE": 80.241,
+        "test_MAE": 123.479
+      },
+      "gradient_boosting": {
+        "label": "Gradient Boosting",
+        "validation_MAE": 211.987,
+        "cv_MAE": 73.362,
+        "test_MAE": 93.726
+      },
+      "hist_gradient_boosting": {
+        "label": "Hist Gradient Boosting",
+        "validation_MAE": 187.934,
+        "cv_MAE": 85.032,
+        "test_MAE": 111.121
+      },
+      "mlp": {
+        "label": "Neural Network (MLP)",
+        "validation_MAE": 467.75,
+        "cv_MAE": 181.651,
+        "test_MAE": 346.158
+      }
+    },
+    "h30": {
+      "naive_last_price": {
+        "label": "Naive (last price stays flat)",
+        "validation_MAE": 200.0,
+        "cv_MAE": 147.121,
+        "test_MAE": 662.667
+      },
+      "median_ratio": {
+        "label": "Median historical change",
+        "validation_MAE": 228.987,
+        "cv_MAE": 169.521,
+        "test_MAE": 694.749
+      },
+      "ridge": {
+        "label": "Ridge Regression",
+        "validation_MAE": 169.907,
+        "cv_MAE": 116.273,
+        "test_MAE": 370.967
+      },
+      "lasso": {
+        "label": "Lasso Regression",
+        "validation_MAE": 178.577,
+        "cv_MAE": 113.904,
+        "test_MAE": 406.516
+      },
+      "elastic_net": {
+        "label": "Elastic Net",
+        "validation_MAE": 230.57,
+        "cv_MAE": 120.347,
+        "test_MAE": 367.971
+      },
+      "bayesian_ridge": {
+        "label": "Bayesian Ridge",
+        "validation_MAE": 267.842,
+        "cv_MAE": 130.713,
+        "test_MAE": 298.039
+      },
+      "ard": {
+        "label": "Automatic Relevance Determination",
+        "validation_MAE": 284.459,
+        "cv_MAE": 163.087,
+        "test_MAE": 176.788
+      },
+      "linear_regression": {
+        "label": "Linear Regression",
+        "validation_MAE": 296.747,
+        "cv_MAE": 130.547,
+        "test_MAE": 264.386
+      },
+      "huber": {
+        "label": "Huber Regressor (robust linear)",
+        "validation_MAE": 299.042,
+        "cv_MAE": 139.591,
+        "test_MAE": 258.184
+      },
+      "sgd": {
+        "label": "Stochastic Gradient Descent",
+        "validation_MAE": 159.504,
+        "cv_MAE": 185.532,
+        "test_MAE": 447.786
+      },
+      "pls": {
+        "label": "Partial Least Squares",
+        "validation_MAE": 214.168,
+        "cv_MAE": 137.285,
+        "test_MAE": 387.878
+      },
+      "svr": {
+        "label": "Support Vector Regression (RBF)",
+        "validation_MAE": 269.297,
+        "cv_MAE": 147.237,
+        "test_MAE": 512.288
+      },
+      "kernel_ridge": {
+        "label": "Kernel Ridge (RBF)",
+        "validation_MAE": 785.873,
+        "cv_MAE": 361.61,
+        "test_MAE": 1116.965
+      },
+      "gaussian_process": {
+        "label": "Gaussian Process",
+        "validation_MAE": 183.664,
+        "cv_MAE": 137.144,
+        "test_MAE": 640.533
+      },
+      "knn": {
+        "label": "K-Nearest Neighbours",
+        "validation_MAE": 179.195,
+        "cv_MAE": 129.278,
+        "test_MAE": 426.866
+      },
+      "decision_tree": {
+        "label": "Decision Tree",
+        "validation_MAE": 153.143,
+        "cv_MAE": 125.891,
+        "test_MAE": 462.965
+      },
+      "random_forest": {
+        "label": "Random Forest",
+        "validation_MAE": 134.019,
+        "cv_MAE": 104.976,
+        "test_MAE": 440.836
+      },
+      "extra_trees": {
+        "label": "Extra Trees",
+        "validation_MAE": 179.496,
+        "cv_MAE": 113.305,
+        "test_MAE": 372.6
+      },
+      "bagging": {
+        "label": "Bagging Regressor",
+        "validation_MAE": 134.858,
+        "cv_MAE": 103.107,
+        "test_MAE": 433.256
+      },
+      "adaboost": {
+        "label": "AdaBoost",
+        "validation_MAE": 134.764,
+        "cv_MAE": 140.703,
+        "test_MAE": 461.412
+      },
+      "gradient_boosting": {
+        "label": "Gradient Boosting",
+        "validation_MAE": 98.847,
+        "cv_MAE": 97.112,
+        "test_MAE": 431.673
+      },
+      "hist_gradient_boosting": {
+        "label": "Hist Gradient Boosting",
+        "validation_MAE": 125.733,
+        "cv_MAE": 103.419,
+        "test_MAE": 463.553
+      },
+      "mlp": {
+        "label": "Neural Network (MLP)",
+        "validation_MAE": 402.491,
+        "cv_MAE": 281.036,
+        "test_MAE": 775.157
+      }
+    }
+  },
+  "n_models_tested": 23,
+  "known_limitations": [
+    "Layyah wheat quotes are reported on market days only, so the series has gaps.",
+    "The test block is small (about 15 quotes), so test scores are rough.",
+    "Price shocks from policy, weather or supply are not in the data and cannot be predicted."
+  ]
+}

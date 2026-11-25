@@ -1,0 +1,82 @@
+{
+  "analysis_period": {
+    "start": "2007-05-09",
+    "end": "2026-09-08",
+    "observations": 194,
+    "note": "held-out test observations are excluded from EDA decisions"
+  },
+  "mean": 1991.31,
+  "median": 1280.0,
+  "min": 422.0,
+  "max": 4380.0,
+  "std": 1436.39,
+  "variance": 2063228.68,
+  "q1": 1200.0,
+  "q3": 3990.0,
+  "iqr": 2790.0,
+  "skewness": 0.613,
+  "mean_absolute_change_40kg": 34.02,
+  "mean_absolute_pct_change": 3.094,
+  "segments": [
+    {
+      "segment_id": 2,
+      "start": "2026-07-01",
+      "end": "2026-10-27",
+      "count": 102
+    },
+    {
+      "segment_id": 1,
+      "start": "2019-01-04",
+      "end": "2019-04-30",
+      "count": 94
+    },
+    {
+      "segment_id": 0,
+      "start": "2007-05-09",
+      "end": "2007-06-23",
+      "count": 37
+    }
+  ],
+  "stationarity": {
+    "series": "daily carry-forward of largest dense segment (119 days)",
+    "adf_level_pvalue": 0.79214,
+    "adf_diff_pvalue": 0.0,
+    "conclusion": "Level series non-stationary / differenced series stationary"
+  },
+  "autocorrelation_diff_lags": {
+    "1": -0.0062,
+    "2": 0.0481,
+    "3": -0.096,
+    "7": -0.0877,
+    "14": 0.016,
+    "30": -0.0307
+  },
+  "feature_correlation_with_y_h7_ratio": {
+    "low_5": 0.424,
+    "roll_ret_mean_5": -0.3966,
+    "momentum_5": -0.3926,
+    "obs_lag_5": 0.3892,
+    "price_vs_mean_10": -0.3768,
+    "price_vs_mean_5": -0.3599,
+    "obs_lag_4": 0.3599,
+    "roll_ret_std_5": -0.3565,
+    "roll_ret_mean_3": -0.3365,
+    "obs_lag_3": 0.3327,
+    "roll_ret_std_10": -0.3322,
+    "last_quantity": -0.2869,
+    "obs_lag_2": 0.284,
+    "roll_ret_std_3": -0.2664,
+    "momentum_10": -0.2638,
+    "month_sin": -0.2564,
+    "range_pct_5": -0.2466,
+    "obs_lag_1": 0.2403,
+    "doy_sin": -0.2241,
+    "is_rabi_harvest": -0.1983,
+    "quarter": 0.1875,
+    "doy_cos": -0.1658,
+    "high_5": 0.158,
+    "month_cos": -0.0926,
+    "days_since_prev_obs": -0.064,
+    "is_rabi_sowing": NaN
+  }
+}

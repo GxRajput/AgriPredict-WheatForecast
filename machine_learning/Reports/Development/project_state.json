@@ -1,0 +1,78 @@
+{
+  "project": "AgriPredict Wheat Forecast ML",
+  "generated_at": "2026-12-30T11:35:00+05:00",
+  "project_root": "G:\\Machine Learning Model\\AgriPredict_WheatForecast_ML",
+  "requested_root": "E:\\AgriPredict_WheatForecast_ML",
+  "root_note": "E: drive does not exist on this computer; the project was created on G:",
+  "phase": "release-1.0.0",
+  "last_checkpoint": "Git commit 407ba6b (implementation) plus documentation, viva notes, final reports and verified release packages",
+  "dataset": {
+    "raw_quotes": 241,
+    "verified_observations": 233,
+    "quarantined": 8,
+    "first_verified": "2007-05-09",
+    "latest_verified": "2026-10-27",
+    "latest_verified_price_pkr_per_40kg": 4800.0,
+    "coverage_pct_since_first_obs": 3.28,
+    "dense_segments": [
+      {"start": "2007-05-09", "end": "2007-06-23", "observations": 37},
+      {"start": "2019-01-04", "end": "2019-04-30", "observations": 94},
+      {"start": "2026-06-30", "end": "2026-10-27", "observations": 102}
+    ]
+  },
+  "features": {"count": 26, "rows": 233, "rows_with_y_h7": 215, "rows_with_y_h30": 160},
+  "splits": {
+    "train": {"start": "2007-05-09", "end": "2026-08-24", "observations": 182},
+    "validation": {"start": "2026-08-25", "end": "2026-09-08", "observations": 12},
+    "test": {"start": "2026-09-09", "end": "2026-09-26", "observations": 15}
+  },
+  "models": {
+    "families": ["ridge", "hist_gradient_boosting", "extra_trees"],
+    "baselines": ["naive_last_price", "median_ratio"],
+    "rejected": ["sarimax", "ets", "lstm/gru/tcn", "chronos", "timesfm", "moirai", "nbeats/nhits", "xgboost", "lightgbm", "catboost"],
+    "selected": {"h7": "ridge", "h30": "hist_gradient_boosting"},
+    "validation_mae": {"h7_ridge": 165.914, "h30_hist_gradient_boosting": 125.733},
+    "test_metrics": {
+      "h7": {"model": "ridge", "n": 15, "MAE": 96.503, "RMSE": 149.203, "MAPE_pct": 2.333, "WAPE_pct": 2.288},
+      "h30": {"model": "hist_gradient_boosting", "n": 15, "MAE": 486.436, "RMSE": 504.808, "MAPE_pct": 10.05, "WAPE_pct": 10.064}
+    },
+    "version": "v1.0.0"
+  },
+  "forecast": {
+    "latest_actual_price": 4800.0,
+    "latest_actual_date": "2026-10-27",
+    "seven_day": {"min": 4821.76, "max": 4954.43, "mean": 4887.85, "trend": "increasing", "change_pct": 3.22},
+    "thirty_day": {"min": 4821.76, "max": 5237.52, "mean": 5051.13, "trend": "increasing", "change_pct": 9.12},
+    "stale_data_warning": true
+  },
+  "testing": {"pytest_passed": 33, "pytest_failed": 0, "independence_test": "PASS", "viva_questions": 108},
+  "releases": {
+    "folder": "Releases/",
+    "packages": ["Source", "Runtime", "Training", "Documentation", "Testing", "Android_Integration"],
+    "checksums_file": "Releases/SHA256SUMS.txt",
+    "checksum_verification": "all 6 OK (sha256sum -c)",
+    "zip_integrity_test": "all 6 pass testzip()",
+    "backup_manifest": "Releases/BACKUP_MANIFEST.txt",
+    "builder_script": "Scripts/build_release_packages.py"
+  },
+  "api": {"status": "verified locally", "endpoints_verified_200": 10, "bind": "127.0.0.1:8000"},
+  "automation": {"daily_update_code": "done", "scheduled_task": "not installed", "last_manual_run": "2026-12-29"},
+  "dependencies_external": [
+    {"name": "AMIS Punjab", "state": "reachable over HTTP, slow; full history pending"},
+    {"name": "PakDataHub API key", "state": "not purchased, optional"},
+    {"name": "Google Colab", "state": "not executed, optional"},
+    {"name": "Windows Task Scheduler", "state": "prepared, not installed"},
+    {"name": "Cloud hosting", "state": "not deployed"}
+  ],
+  "errors_open": [],
+  "user_actions": [
+    "run long AMIS collection in sessions",
+    "optional admin token",
+    "optional Task Scheduler install",
+    "optional notebook/Colab run",
+    "optional PakDataHub key",
+    "optional Android build",
+    "no cloud deployment without approval"
+  ],
+  "next_executable_step": ".venv\\Scripts\\python.exe Machine_Learning\\Data_Collection\\Web_Collectors\\amis_collector.py --market-id 16 --start 2007-05-09 --end 2026-12-29 --workers 1 --reverse --delay 0.1"
+}

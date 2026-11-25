@@ -1,0 +1,13 @@
+{
+  "search_start_required": "2001-01-01",
+  "first_genuine_observation": "2007-05-09",
+  "latest_genuine_observation": "2026-12-29",
+  "total_calendar_days_since_first_obs": 7175,
+  "total_observations": 242,
+  "coverage_pct_since_first_obs": 3.37,
+  "duplicate_dates": 0,
+  "longest_gap_days": 4213,
+  "mean_gap_days": 29.77,
+  "median_gap_days": 1.0,
+  "earliest_available_reason": "AMIS online daily archive for Layyah starts 2007-05-09; earlier AMIS historical report (1991-2007) covers only 5 major cities and excludes Layyah"
+}

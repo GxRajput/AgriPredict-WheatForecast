@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-29T17:15:07+05:00",
+  "project_root": "G:\\Machine Learning Model\\AgriPredict_WheatForecast_ML",
+  "os": {
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.19045",
+    "machine": "AMD64"
+  },
+  "cpu": {
+    "name": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 4,
+    "usage_percent": 13.5
+  },
+  "memory": {
+    "total_gb": 17.06,
+    "available_gb": 7.73,
+    "percent_used": 54.7
+  },
+  "disk": [
+    {
+      "drive": "C:\\",
+      "mount": "C:\\",
+      "total_gb": 127.4,
+      "free_gb": 51.8
+    },
+    {
+      "drive": "D:\\",
+      "mount": "D:\\",
+      "total_gb": 124.2,
+      "free_gb": 12.1
+    },
+    {
+      "drive": "G:\\",
+      "mount": "G:\\",
+      "total_gb": 125.8,
+      "free_gb": 90.6
+    }
+  ],
+  "python": {
+    "executable": "G:\\Machine Learning Model\\AgriPredict_WheatForecast_ML\\.venv\\Scripts\\python.exe",
+    "version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "architecture": "64bit",
+    "in_venv": true,
+    "venv_path": "G:\\Machine Learning Model\\AgriPredict_WheatForecast_ML\\.venv"
+  },
+  "git": {
+    "version": "git version 2.56.0.windows.2",
+    "repo_initialized": false
+  },
+  "vscode": {
+    "cli_version": "error: [WinError 2] The system cannot find the file specified"
+  },
+  "timezone": "Pakistan Standard Time",
+  "connectivity": {
+    "amis_punjab": true,
+    "pypi": true
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "requests": "2.34.2",
+    "bs4": "4.15.0",
+    "lxml": "6.2.1",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.10.9",
+    "scipy": "1.15.3",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0",
+    "fastapi": "0.162.5",
+    "uvicorn": "0.54.0"
+  },
+  "capabilities": {
+    "dedicated_gpu": "not required (CPU inference used)",
+    "notes": "8 CPU threads max used by collectors; lightweight sklearn/statsmodels models chosen for CPU-only hardware."
+  }
+}

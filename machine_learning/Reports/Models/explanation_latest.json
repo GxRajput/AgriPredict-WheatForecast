@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-30T12:57:57+05:00",
+  "latest_observation_date": "2026-12-29",
+  "latest_price_40kg": 6280.0,
+  "models": {
+    "h7": {
+      "selected_model": "gradient_boosting",
+      "selected_label": "Gradient Boosting",
+      "validation_MAE": 211.987,
+      "key_factors": [
+        {
+          "factor": "Season (time of year)",
+          "effect_pkr": 22.0,
+          "direction": "up"
+        },
+        {
+          "factor": "Price vs recent average",
+          "effect_pkr": -18.0,
+          "direction": "down"
+        }
+      ]
+    },
+    "h30": {
+      "selected_model": "gradient_boosting",
+      "selected_label": "Gradient Boosting",
+      "validation_MAE": 98.847,
+      "key_factors": [
+        {
+          "factor": "Season (time of year)",
+          "effect_pkr": 121.0,
+          "direction": "up"
+        },
+        {
+          "factor": "Price vs recent average",
+          "effect_pkr": -110.0,
+          "direction": "down"
+        },
+        {
+          "factor": "Recent price volatility",
+          "effect_pkr": 3.0,
+          "direction": "up"
+        }
+      ]
+    }
+  }
+}

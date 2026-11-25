@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-30T12:57:12+05:00",
+  "feature_count": 26,
+  "features": [
+    "obs_lag_1",
+    "obs_lag_2",
+    "obs_lag_3",
+    "obs_lag_4",
+    "obs_lag_5",
+    "roll_ret_mean_3",
+    "roll_ret_std_3",
+    "roll_ret_mean_5",
+    "roll_ret_std_5",
+    "roll_ret_std_10",
+    "price_vs_mean_5",
+    "price_vs_mean_10",
+    "high_5",
+    "low_5",
+    "momentum_5",
+    "momentum_10",
+    "range_pct_5",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos",
+    "quarter",
+    "is_rabi_sowing",
+    "is_rabi_harvest",
+    "days_since_prev_obs",
+    "last_quantity"
+  ],
+  "feature_design": "observation-based, scale-free (ratios / percent changes) with calendar season features",
+  "max_gap_days_for_segment": 45,
+  "min_segment_observations": 8,
+  "rows": 242,
+  "usable_segments": 4,
+  "rows_with_y_h7": 219,
+  "rows_with_y_h30": 160,
+  "horizons": {
+    "h7": {
+      "h": 7,
+      "wait_tolerance_days": 5
+    },
+    "h30": {
+      "h": 30,
+      "wait_tolerance_days": 7
+    }
+  },
+  "target_definition": "first verified observation on or after t+h within tolerance, same reporting segment; training target is ratio y/current price",
+  "leakage_guard": "features use only observations at or before date t; targets are strictly later genuine observations"
+}

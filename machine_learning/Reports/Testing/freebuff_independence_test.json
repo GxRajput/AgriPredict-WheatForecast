@@ -1,0 +1,91 @@
+{
+  "test_name": "FreeBuff independence clean-copy test",
+  "run_at": "2026-12-29T17:40:10+05:00",
+  "clean_copy": "C:\\Users\\nmc\\AppData\\Local\\Temp\\agripredict_clean",
+  "clean_copy_python": "C:\\Users\\nmc\\AppData\\Local\\Temp\\agripredict_clean\\.venv\\Scripts\\python.exe",
+  "steps": {
+    "clean_copy_exists": {
+      "status": "PASS",
+      "detail": "clean copy exists and excludes .venv, .freebuff, _probe, caches, logs"
+    },
+    "freebuff_dir_absent": {
+      "status": "PASS",
+      "detail": "no .freebuff directory inside the clean copy"
+    },
+    "imports": {
+      "status": "PASS",
+      "detail": "all documented runtime imports",
+      "exit_code": 0,
+      "duration_sec": 16.4,
+      "stdout_tail": "imports ok\n",
+      "stderr_tail": ""
+    },
+    "database_initialization": {
+      "status": "PASS",
+      "detail": "SQLite schema initializes without the original environment",
+      "exit_code": 0,
+      "duration_sec": 0.3,
+      "stdout_tail": "['actual_vs_predicted', 'amis_dates_checked', 'automation_history', 'collection_runs', 'commodities', 'crisis_events', 'daily_observations', 'data_quality_problems', 'economic_data', 'forecast_runs', 'forecast_values', 'historical_corrections', 'markets', 'model_versions', 'monthly_observations', 'raw_quotes', 'retraining_history', 'sources', 'sqlite_sequence', 'training_experiments', 'weather_data']\n",
+      "stderr_tail": ""
+    },
+    "automated_tests": {
+      "status": "PASS",
+      "detail": "pytest suite in the clean copy",
+      "exit_code": 0,
+      "duration_sec": 7.7,
+      "stdout_tail": "i.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.\n    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber\n\n.venv\\lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\nmc\\AppData\\Local\\Temp\\agripredict_clean\\.venv\\lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\nTests/test_api.py::test_health\n  C:\\Users\\nmc\\AppData\\Local\\Temp\\agripredict_clean\\Prediction_Service\\app.py:66: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    @app.on_event(\"startup\")\n\nTests/test_api.py::test_health\n  C:\\Users\\nmc\\AppData\\Local\\Temp\\agripredict_clean\\.venv\\lib\\site-packages\\fastapi\\applications.py:4723: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    return self.router.on_event(event_type)  # ty: ignore[deprecated]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 4 warnings in 5.93s\n",
+      "stderr_tail": ""
+    },
+    "preprocessing_pipeline": {
+      "status": "PASS",
+      "detail": "quality checks and splits from the copied genuine dataset",
+      "exit_code": 0,
+      "duration_sec": 1.6,
+      "stdout_tail": "2026-12-29 17:40:36,439 [INFO] preprocess: quality checks: 19 problems, 8 invalid prices\n2026-12-29 17:40:36,618 [INFO] preprocess: preprocessing done: raw=241 valid=233 range=2007-05-09..2026-10-27\n{'raw': 241, 'valid': 233, 'flagged': 8, 'first': '2007-05-09', 'latest': '2026-10-27'}\n",
+      "stderr_tail": ""
+    },
+    "feature_pipeline": {
+      "status": "PASS",
+      "detail": "feature dataset rebuilt in the clean copy",
+      "exit_code": 0,
+      "duration_sec": 1.3,
+      "stdout_tail": "{'generated_at': '2026-12-29T17:40:37+05:00', 'feature_count': 26, 'features': ['obs_lag_1', 'obs_lag_2', 'obs_lag_3', 'obs_lag_4', 'obs_lag_5', 'roll_ret_mean_3', 'roll_ret_std_3', 'roll_ret_mean_5', 'roll_ret_std_5', 'roll_ret_std_10', 'price_vs_mean_5', 'price_vs_mean_10', 'high_5', 'low_5', 'momentum_5', 'momentum_10', 'range_pct_5', 'month_sin', 'month_cos', 'doy_sin', 'doy_cos', 'quarter', 'is_rabi_sowing', 'is_rabi_harvest', 'days_since_prev_obs', 'last_quantity'], 'feature_design': 'observation-based, scale-free (ratios / percent changes) with calendar season features', 'max_gap_days_for_segment': 45, 'min_segment_observations': 8, 'rows': 233, 'usable_segments': 3, 'rows_with_y_h7': 215, 'rows_with_y_h30': 160, 'horizons': {'h7': {'h': 7, 'wait_tolerance_days': 5}, 'h30': {'h': 30, 'wait_tolerance_days': 7}}, 'target_definition': 'first verified observation on or after t+h within tolerance, same reporting segment; training target is ratio y/current price', 'leakage_guard': 'features use only observations at or before date t; targets are strictly later genuine observations'}\n",
+      "stderr_tail": ""
+    },
+    "trained_model_inference": {
+      "status": "PASS",
+      "detail": "loads copied production model artifacts and produces a forecast",
+      "exit_code": 0,
+      "duration_sec": 3.3,
+      "stdout_tail": "_interval\": 5185.63\n    },\n    {\n      \"lead_day\": 3,\n      \"forecast_date\": \"2026-10-30\",\n      \"predicted_price\": 4865.59,\n      \"currency\": \"PKR\",\n      \"unit\": \"PKR per 40 kg\",\n      \"expected_change\": 65.59,\n      \"expected_change_pct\": 1.37,\n      \"lower_interval\": 4523.59,\n      \"upper_interval\": 5207.59\n    },\n    {\n      \"lead_day\": 4,\n      \"forecast_date\": \"2026-10-31\",\n      \"predicted_price\": 4887.65,\n      \"currency\": \"PKR\",\n      \"unit\": \"PKR per 40 kg\",\n      \"expected_change\": 87.65,\n      \"expected_change_pct\": 1.83,\n      \"lower_interval\": 4545.65,\n      \"upper_interval\": 5229.65\n    },\n    {\n      \"lead_day\": 5,\n      \"forecast_date\": \"2026-11-01\",\n      \"predicted_price\": 4909.81,\n      \"currency\": \"PKR\",\n      \"unit\": \"PKR per 40 kg\",\n      \"expected_change\": 109.81,\n      \"expected_change_pct\": 2.29,\n      \"lower_interval\": 4567.81,\n      \"upper_interval\": 5251.81\n    },\n    {\n      \"lead_day\": 6,\n      \"forecast_date\": \"2026-11-02\",\n      \"predicted_price\": 4932.07,\n      \"currency\": \"PKR\",\n      \"unit\": \"PKR per 40 kg\",\n      \"expected_change\": 132.07,\n      \"expected_change_pct\": 2.75,\n      \"lower_interval\": 4590.07,\n      \"upper_interval\": 5274.07\n    },\n    {\n      \"lead_day\": 7,\n      \"forecast_date\": \"2026-11-03\",\n      \"predicted_price\": 4954.43,\n      \"currency\": \"PKR\",\n      \"unit\": \"PKR per 40 kg\",\n      \"expected_change\": 154.43,\n      \"expected_change_pct\": 3.22,\n      \"lower_interval\": 4612.43,\n      \"upper_interval\": 5296.43\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    "explanation_generation": {
+      "status": "PASS",
+      "detail": "English + Urdu explanation in the clean copy",
+      "exit_code": 0,
+      "duration_sec": 5.5,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "local_prediction_service": {
+      "status": "PASS",
+      "detail": "FastAPI service starts and /health answers in the clean copy",
+      "health_response": {
+        "status": "ok",
+        "service": "AgriPredict Wheat Forecast ML API",
+        "time_pkt": "2026-12-29T17:40:52+05:00",
+        "database": "ok"
+      },
+      "log": "C:\\Users\\nmc\\AppData\\Local\\Temp\\agripredict_clean\\Reports\\Testing\\clean_api_smoke.log"
+    },
+    "freebuff_reference_scan": {
+      "status": "PASS",
+      "detail": "no runtime source or config file refers to FreeBuff",
+      "files_scanned_note": "runtime and config files only (docs/reports excluded)",
+      "files_with_freebuff_reference": []
+    }
+  },
+  "overall_status": "PASS",
+  "conclusion": "The project runs in a clean copy without the agent directory, the original virtual environment or any FreeBuff runtime."
+}

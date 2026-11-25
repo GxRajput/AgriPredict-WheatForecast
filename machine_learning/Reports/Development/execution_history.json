@@ -1,0 +1,19 @@
+[
+  {"at": "2026-12-29T14:00:00+05:00", "step": "project_structure_and_venv", "result": "created", "notes": "G: root because E: does not exist"},
+  {"at": "2026-12-29T14:20:00+05:00", "step": "dependencies", "result": "installed", "notes": "pinned versions, imports verified"},
+  {"at": "2026-12-29T14:40:00+05:00", "step": "source_registry", "result": "12 sources", "notes": "AMIS primary"},
+  {"at": "2026-12-29T15:00:00+05:00", "step": "amis_collection", "result": "started sequential reverse", "notes": "parallel workers caused 503"},
+  {"at": "2026-12-29T15:58:00+05:00", "step": "collection_partial", "result": "241 raw quotes", "notes": "2026 block collected back to 2026-06-30"},
+  {"at": "2026-12-29T16:00:00+05:00", "step": "preprocessing", "result": "233 valid, 8 flagged", "notes": "added local-neighbour median rule"},
+  {"at": "2026-12-29T16:03:00+05:00", "step": "features", "result": "233 rows x 26 features", "notes": "observation-based, ratio targets"},
+  {"at": "2026-12-29T16:01:00+05:00", "step": "eda", "result": "stats + plots", "notes": "test isolated"},
+  {"at": "2026-12-29T17:07:00+05:00", "step": "training", "result": "completed 15.6s", "notes": "h7 ridge MAE 165.9; h30 histgb 125.7"},
+  {"at": "2026-12-29T17:07:30+05:00", "step": "evaluation", "result": "test metrics", "notes": "h7 MAE 96.5; h30 MAE 486.4"},
+  {"at": "2026-12-29T17:09:00+05:00", "step": "forecast_and_explanation", "result": "7-day and 30-day JSON, EN+UR text", "notes": "stale data warning"},
+  {"at": "2026-12-29T17:16:00+05:00", "step": "api_smoke_test", "result": "all endpoints OK", "notes": "fixed summary route and NaN JSON"},
+  {"at": "2026-12-29T17:17:00+05:00", "step": "pytest", "result": "33 passed", "notes": "fixed test fixtures and tabulate dependency"},
+  {"at": "2026-12-29T17:24:00+05:00", "step": "git_init", "result": "commit 407ba6b", "notes": "138 files tracked"},
+  {"at": "2026-12-29T17:26:00+05:00", "step": "independence_test_1", "result": "FAIL scan", "notes": "dev notebook helper mentioned agent folder"},
+  {"at": "2026-12-29T17:34:00+05:00", "step": "independence_test_2", "result": "PASS all 11 steps", "notes": "clean venv, tests, pipeline, API"},
+  {"at": "2026-12-29T17:40:00+05:00", "step": "documentation_and_release", "result": "in progress", "notes": "docs, state files, release zips"}
+]

@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-30T12:57:12+05:00",
+  "target_market": "Layyah",
+  "target_market_id": 16,
+  "commodity": "Wheat",
+  "commodity_id": 1,
+  "unit": "PKR per 40 kg",
+  "conversion": "PKR per 40 kg = PKR per 100 kg * 0.4",
+  "raw_observations": 250,
+  "valid_observations": 242,
+  "flagged_observations": 8,
+  "usable_for_training": true,
+  "min_required_observations": 150,
+  "first_valid": "2007-05-09",
+  "latest_valid": "2026-12-29",
+  "note": "Prices come from the official AMIS Punjab daily list (2007-2026) and newer public Layyah quotes from AgriBazaar (December 2026) where AMIS has not published. All genuine verified observations are used; reporting segments are defined in feature engineering."
+}
