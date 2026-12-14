@@ -1,0 +1,130 @@
+{
+  "status": "OK",
+  "target_crop": "Wheat",
+  "target_market": "Layyah Mandi",
+  "district": "Layyah",
+  "province": "Punjab",
+  "country": "Pakistan",
+  "currency": "PKR",
+  "unit": "PKR per 40 kg",
+  "horizon_days": 7,
+  "generated_at": "2026-12-30T12:57:56+05:00",
+  "latest_actual_price": 6280.0,
+  "latest_actual_price_date": "2026-12-29",
+  "latest_actual_source": "AgriBazaar Pakistan (market page)",
+  "forecast_start_date": "2026-12-31",
+  "data_freshness_days": 1,
+  "model_version": "model-20261230-125756",
+  "model_used": "gradient_boosting",
+  "model_used_label": "Gradient Boosting",
+  "model_used_h7": "gradient_boosting",
+  "model_used_h30": "gradient_boosting",
+  "trend": "increasing",
+  "key_factors": [
+    {
+      "factor": "Season (time of year)",
+      "effect_pkr": 22.0,
+      "direction": "up"
+    },
+    {
+      "factor": "Price vs recent average",
+      "effect_pkr": -18.0,
+      "direction": "down"
+    }
+  ],
+  "summary": {
+    "min_predicted_price": 6287.13,
+    "max_predicted_price": 6330.08,
+    "average_predicted_price": 6308.58,
+    "highest_forecast_date": "2027-01-06",
+    "lowest_forecast_date": "2026-12-31",
+    "expected_change_pkr": 50.08,
+    "expected_change_pct": 0.8
+  },
+  "uncertainty": {
+    "method": "validation error (normal approximation, 95% interval)",
+    "sigma_7day_pkr": 224.46,
+    "sigma_30day_pkr": 139.16,
+    "note": "Intervals widen with lead time. They do not include policy shocks, strikes or floods."
+  },
+  "warnings": [],
+  "forecast": [
+    {
+      "lead_day": 1,
+      "forecast_date": "2026-12-31",
+      "predicted_price": 6287.13,
+      "currency": "PKR",
+      "unit": "PKR per 40 kg",
+      "expected_change": 7.13,
+      "expected_change_pct": 0.11,
+      "lower_interval": 5847.19,
+      "upper_interval": 6727.07
+    },
+    {
+      "lead_day": 2,
+      "forecast_date": "2027-01-01",
+      "predicted_price": 6294.27,
+      "currency": "PKR",
+      "unit": "PKR per 40 kg",
+      "expected_change": 14.27,
+      "expected_change_pct": 0.23,
+      "lower_interval": 5854.33,
+      "upper_interval": 6734.21
+    },
+    {
+      "lead_day": 3,
+      "forecast_date": "2027-01-02",
+      "predicted_price": 6301.41,
+      "currency": "PKR",
+      "unit": "PKR per 40 kg",
+      "expected_change": 21.41,
+      "expected_change_pct": 0.34,
+      "lower_interval": 5861.47,
+      "upper_interval": 6741.35
+    },
+    {
+      "lead_day": 4,
+      "forecast_date": "2027-01-03",
+      "predicted_price": 6308.57,
+      "currency": "PKR",
+      "unit": "PKR per 40 kg",
+      "expected_change": 28.57,
+      "expected_change_pct": 0.45,
+      "lower_interval": 5868.63,
+      "upper_interval": 6748.51
+    },
+    {
+      "lead_day": 5,
+      "forecast_date": "2027-01-04",
+      "predicted_price": 6315.73,
+      "currency": "PKR",
+      "unit": "PKR per 40 kg",
+      "expected_change": 35.73,
+      "expected_change_pct": 0.57,
+      "lower_interval": 5875.79,
+      "upper_interval": 6755.67
+    },
+    {
+      "lead_day": 6,
+      "forecast_date": "2027-01-05",
+      "predicted_price": 6322.9,
+      "currency": "PKR",
+      "unit": "PKR per 40 kg",
+      "expected_change": 42.9,
+      "expected_change_pct": 0.68,
+      "lower_interval": 5882.96,
+      "upper_interval": 6762.84
+    },
+    {
+      "lead_day": 7,
+      "forecast_date": "2027-01-06",
+      "predicted_price": 6330.08,
+      "currency": "PKR",
+      "unit": "PKR per 40 kg",
+      "expected_change": 50.08,
+      "expected_change_pct": 0.8,
+      "lower_interval": 5890.14,
+      "upper_interval": 6770.02
+    }
+  ]
+}

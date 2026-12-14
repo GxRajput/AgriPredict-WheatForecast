@@ -1,0 +1,390 @@
+{
+  "h7": {
+    "naive_last_price": {
+      "MAE": 243.333,
+      "cv_MAE": 69.386,
+      "n": 12,
+      "params": {}
+    },
+    "median_ratio": {
+      "MAE": 243.333,
+      "cv_MAE": 69.386,
+      "n": 12,
+      "params": {
+        "median_ratio": 1.0
+      }
+    },
+    "ridge": {
+      "MAE": 165.412,
+      "cv_MAE": 90.734,
+      "n": 12,
+      "params": {
+        "alpha": 30.0
+      }
+    },
+    "lasso": {
+      "MAE": 167.687,
+      "cv_MAE": 113.644,
+      "n": 12,
+      "params": {
+        "alpha": 0.0003
+      }
+    },
+    "elastic_net": {
+      "MAE": 164.637,
+      "cv_MAE": 96.523,
+      "n": 12,
+      "params": {
+        "alpha": 0.001,
+        "l1_ratio": 0.7
+      }
+    },
+    "bayesian_ridge": {
+      "MAE": 168.822,
+      "cv_MAE": 85.254,
+      "n": 12,
+      "params": {}
+    },
+    "ard": {
+      "MAE": 248.75,
+      "cv_MAE": 93.181,
+      "n": 12,
+      "params": {}
+    },
+    "linear_regression": {
+      "MAE": 222.635,
+      "cv_MAE": 166.581,
+      "n": 12,
+      "params": {}
+    },
+    "huber": {
+      "MAE": 218.075,
+      "cv_MAE": 173.343,
+      "n": 12,
+      "params": {
+        "alpha": 0.1
+      }
+    },
+    "sgd": {
+      "MAE": 197.367,
+      "cv_MAE": 116.31,
+      "n": 12,
+      "params": {
+        "alpha": 0.0001
+      }
+    },
+    "pls": {
+      "MAE": 160.69,
+      "cv_MAE": 94.99,
+      "n": 12,
+      "params": {
+        "n_components": 3
+      }
+    },
+    "svr": {
+      "MAE": 224.304,
+      "cv_MAE": 104.198,
+      "n": 12,
+      "params": {
+        "C": 0.1,
+        "epsilon": 0.01
+      }
+    },
+    "kernel_ridge": {
+      "MAE": 352.238,
+      "cv_MAE": 189.048,
+      "n": 12,
+      "params": {
+        "alpha": 0.1,
+        "kernel": "rbf"
+      }
+    },
+    "gaussian_process": {
+      "MAE": 244.588,
+      "cv_MAE": 81.295,
+      "n": 12,
+      "params": {}
+    },
+    "knn": {
+      "MAE": 201.601,
+      "cv_MAE": 106.534,
+      "n": 12,
+      "params": {
+        "n_neighbors": 5
+      }
+    },
+    "decision_tree": {
+      "MAE": 242.26,
+      "cv_MAE": 77.115,
+      "n": 12,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      }
+    },
+    "random_forest": {
+      "MAE": 214.547,
+      "cv_MAE": 74.844,
+      "n": 12,
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      }
+    },
+    "extra_trees": {
+      "MAE": 202.547,
+      "cv_MAE": 97.787,
+      "n": 12,
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 2
+      }
+    },
+    "bagging": {
+      "MAE": 215.171,
+      "cv_MAE": 73.772,
+      "n": 12,
+      "params": {
+        "n_estimators": 200,
+        "max_samples": 1.0
+      }
+    },
+    "adaboost": {
+      "MAE": 210.615,
+      "cv_MAE": 80.241,
+      "n": 12,
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.1
+      }
+    },
+    "gradient_boosting": {
+      "MAE": 211.987,
+      "cv_MAE": 73.362,
+      "n": 12,
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2
+      }
+    },
+    "hist_gradient_boosting": {
+      "MAE": 187.934,
+      "cv_MAE": 85.032,
+      "n": 12,
+      "params": {
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "l2_regularization": 1.0
+      }
+    },
+    "mlp": {
+      "MAE": 467.75,
+      "cv_MAE": 181.651,
+      "n": 12,
+      "params": {
+        "hidden_layer_sizes": [
+          32
+        ],
+        "alpha": 1.0
+      }
+    }
+  },
+  "h30": {
+    "naive_last_price": {
+      "MAE": 200.0,
+      "cv_MAE": 147.121,
+      "n": 12,
+      "params": {}
+    },
+    "median_ratio": {
+      "MAE": 228.987,
+      "cv_MAE": 169.521,
+      "n": 12,
+      "params": {
+        "median_ratio": 0.9923076923076924
+      }
+    },
+    "ridge": {
+      "MAE": 169.907,
+      "cv_MAE": 116.273,
+      "n": 12,
+      "params": {
+        "alpha": 100.0
+      }
+    },
+    "lasso": {
+      "MAE": 178.577,
+      "cv_MAE": 113.904,
+      "n": 12,
+      "params": {
+        "alpha": 0.01
+      }
+    },
+    "elastic_net": {
+      "MAE": 230.57,
+      "cv_MAE": 120.347,
+      "n": 12,
+      "params": {
+        "alpha": 0.01,
+        "l1_ratio": 0.7
+      }
+    },
+    "bayesian_ridge": {
+      "MAE": 267.842,
+      "cv_MAE": 130.713,
+      "n": 12,
+      "params": {}
+    },
+    "ard": {
+      "MAE": 284.459,
+      "cv_MAE": 163.087,
+      "n": 12,
+      "params": {}
+    },
+    "linear_regression": {
+      "MAE": 296.747,
+      "cv_MAE": 130.547,
+      "n": 12,
+      "params": {}
+    },
+    "huber": {
+      "MAE": 299.042,
+      "cv_MAE": 139.591,
+      "n": 12,
+      "params": {
+        "alpha": 0.1
+      }
+    },
+    "sgd": {
+      "MAE": 159.504,
+      "cv_MAE": 185.532,
+      "n": 12,
+      "params": {
+        "alpha": 0.01
+      }
+    },
+    "pls": {
+      "MAE": 214.168,
+      "cv_MAE": 137.285,
+      "n": 12,
+      "params": {
+        "n_components": 1
+      }
+    },
+    "svr": {
+      "MAE": 269.297,
+      "cv_MAE": 147.237,
+      "n": 12,
+      "params": {
+        "C": 0.1,
+        "epsilon": 0.01
+      }
+    },
+    "kernel_ridge": {
+      "MAE": 785.873,
+      "cv_MAE": 361.61,
+      "n": 12,
+      "params": {
+        "alpha": 0.1,
+        "kernel": "rbf"
+      }
+    },
+    "gaussian_process": {
+      "MAE": 183.664,
+      "cv_MAE": 137.144,
+      "n": 12,
+      "params": {}
+    },
+    "knn": {
+      "MAE": 179.195,
+      "cv_MAE": 129.278,
+      "n": 12,
+      "params": {
+        "n_neighbors": 9
+      }
+    },
+    "decision_tree": {
+      "MAE": 153.143,
+      "cv_MAE": 125.891,
+      "n": 12,
+      "params": {
+        "max_depth": 3,
+        "min_samples_leaf": 4
+      }
+    },
+    "random_forest": {
+      "MAE": 134.019,
+      "cv_MAE": 104.976,
+      "n": 12,
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      }
+    },
+    "extra_trees": {
+      "MAE": 179.496,
+      "cv_MAE": 113.305,
+      "n": 12,
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      }
+    },
+    "bagging": {
+      "MAE": 134.858,
+      "cv_MAE": 103.107,
+      "n": 12,
+      "params": {
+        "n_estimators": 200,
+        "max_samples": 0.7
+      }
+    },
+    "adaboost": {
+      "MAE": 134.764,
+      "cv_MAE": 140.703,
+      "n": 12,
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.1
+      }
+    },
+    "gradient_boosting": {
+      "MAE": 98.847,
+      "cv_MAE": 97.112,
+      "n": 12,
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 3
+      }
+    },
+    "hist_gradient_boosting": {
+      "MAE": 125.733,
+      "cv_MAE": 103.419,
+      "n": 12,
+      "params": {
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "l2_regularization": 2.0
+      }
+    },
+    "mlp": {
+      "MAE": 402.491,
+      "cv_MAE": 281.036,
+      "n": 12,
+      "params": {
+        "hidden_layer_sizes": [
+          32
+        ],
+        "alpha": 0.01
+      }
+    }
+  }
+}

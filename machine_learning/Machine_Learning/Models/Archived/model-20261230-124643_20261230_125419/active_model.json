@@ -1,0 +1,205 @@
+{
+  "version": "model-20261230-124643",
+  "model_7": {
+    "model": "gradient_boosting",
+    "label": "Gradient Boosting",
+    "artifact": "Machine_Learning/Models/Production/gradient_boosting_h7.joblib",
+    "sigma": 224.46,
+    "validation_MAE": 211.987,
+    "cv_MAE": 73.362,
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 2
+    },
+    "ratio_bounds": [
+      0.9058,
+      1.1286
+    ]
+  },
+  "model_30": {
+    "model": "gradient_boosting",
+    "label": "Gradient Boosting",
+    "artifact": "Machine_Learning/Models/Production/gradient_boosting_h30.joblib",
+    "sigma": 139.16,
+    "validation_MAE": 98.847,
+    "cv_MAE": 97.112,
+    "params": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 3
+    },
+    "ratio_bounds": [
+      0.8528,
+      1.2361
+    ]
+  },
+  "top3": {
+    "h7": [
+      {
+        "rank": 1,
+        "model": "gradient_boosting",
+        "label": "Gradient Boosting",
+        "cv_MAE": 73.362,
+        "validation_MAE": 211.987,
+        "params": {
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "max_depth": 2
+        }
+      },
+      {
+        "rank": 2,
+        "model": "bagging",
+        "label": "Bagging Regressor",
+        "cv_MAE": 73.772,
+        "validation_MAE": 215.171,
+        "params": {
+          "n_estimators": 200,
+          "max_samples": 1.0
+        }
+      },
+      {
+        "rank": 3,
+        "model": "random_forest",
+        "label": "Random Forest",
+        "cv_MAE": 74.844,
+        "validation_MAE": 214.547,
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 2
+        }
+      }
+    ],
+    "h30": [
+      {
+        "rank": 1,
+        "model": "gradient_boosting",
+        "label": "Gradient Boosting",
+        "cv_MAE": 97.112,
+        "validation_MAE": 98.847,
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 3
+        }
+      },
+      {
+        "rank": 2,
+        "model": "bagging",
+        "label": "Bagging Regressor",
+        "cv_MAE": 103.107,
+        "validation_MAE": 134.858,
+        "params": {
+          "n_estimators": 200,
+          "max_samples": 0.7
+        }
+      },
+      {
+        "rank": 3,
+        "model": "hist_gradient_boosting",
+        "label": "Hist Gradient Boosting",
+        "cv_MAE": 103.419,
+        "validation_MAE": 125.733,
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "l2_regularization": 2.0
+        }
+      }
+    ]
+  },
+  "features": [
+    "obs_lag_1",
+    "obs_lag_2",
+    "obs_lag_3",
+    "obs_lag_4",
+    "obs_lag_5",
+    "roll_ret_mean_3",
+    "roll_ret_std_3",
+    "roll_ret_mean_5",
+    "roll_ret_std_5",
+    "roll_ret_std_10",
+    "price_vs_mean_5",
+    "price_vs_mean_10",
+    "high_5",
+    "low_5",
+    "momentum_5",
+    "momentum_10",
+    "range_pct_5",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos",
+    "quarter",
+    "is_rabi_sowing",
+    "is_rabi_harvest",
+    "days_since_prev_obs",
+    "last_quantity"
+  ],
+  "feature_medians": {
+    "obs_lag_1": 0.0,
+    "obs_lag_2": 0.0,
+    "obs_lag_3": 0.0,
+    "obs_lag_4": 0.0,
+    "obs_lag_5": 0.0,
+    "roll_ret_mean_3": 0.0,
+    "roll_ret_std_3": 0.007964,
+    "roll_ret_mean_5": 5.3e-05,
+    "roll_ret_std_5": 0.01118,
+    "roll_ret_std_10": 0.016347,
+    "price_vs_mean_5": 0.0,
+    "price_vs_mean_10": 0.001695,
+    "high_5": 0.0,
+    "low_5": -0.005464,
+    "momentum_5": 0.0,
+    "momentum_10": 0.004184,
+    "range_pct_5": 0.023372,
+    "month_sin": 0.0,
+    "month_cos": -0.0,
+    "doy_sin": 0.193374,
+    "doy_cos": -0.235378,
+    "quarter": 2.0,
+    "is_rabi_sowing": 0.0,
+    "is_rabi_harvest": 0.0,
+    "days_since_prev_obs": 1.0,
+    "last_quantity": 1000.0
+  },
+  "top_features": {
+    "h7": [
+      "roll_ret_std_10",
+      "price_vs_mean_10",
+      "momentum_5",
+      "doy_cos",
+      "doy_sin",
+      "momentum_10",
+      "obs_lag_5",
+      "roll_ret_mean_5"
+    ],
+    "h30": [
+      "obs_lag_3",
+      "roll_ret_mean_3",
+      "high_5",
+      "price_vs_mean_10",
+      "doy_sin",
+      "momentum_10",
+      "roll_ret_std_3",
+      "obs_lag_2"
+    ]
+  },
+  "trained_at": "2026-12-30T12:46:43+05:00",
+  "trained_through": "2026-12-29",
+  "train_period": {
+    "start": "2007-05-09",
+    "end": "2026-09-08"
+  },
+  "test_period": {
+    "start": "2026-09-09",
+    "end": "2026-09-26",
+    "calendar_days": 18,
+    "observed": 15
+  },
+  "target_transform": "ratio"
+}
