@@ -80,7 +80,10 @@ def web_gui():
 
 @app.on_event("startup")
 def _startup() -> None:
-    db.init_db()
+    try:
+        db.init_db()
+    except Exception:
+        pass
     try:
         from Machine_Learning.Automation.auto_scheduler import start_auto_update
         start_auto_update()

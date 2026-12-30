@@ -25,7 +25,10 @@ def utc_now_iso() -> str:
 
 
 def setup_logger(name: str, filename: str | None = None) -> logging.Logger:
-    LOGS.mkdir(parents=True, exist_ok=True)
+    try:
+        LOGS.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
     logger = logging.getLogger(name)
     if logger.handlers:
         return logger
@@ -35,9 +38,12 @@ def setup_logger(name: str, filename: str | None = None) -> logging.Logger:
     sh.setFormatter(fmt)
     logger.addHandler(sh)
     if filename:
-        fh = logging.FileHandler(LOGS / filename, encoding="utf-8")
-        fh.setFormatter(fmt)
-        logger.addHandler(fh)
+        try:
+            fh = logging.FileHandler(LOGS / filename, encoding="utf-8")
+            fh.setFormatter(fmt)
+            logger.addHandler(fh)
+        except OSError:
+            pass
     return logger
 
 

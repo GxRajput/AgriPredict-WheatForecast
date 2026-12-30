@@ -14,3 +14,4 @@ Machine_Learning/Data/Raw/**/*.html
 
 # Local logs
 Logs/*.log
+.vercel

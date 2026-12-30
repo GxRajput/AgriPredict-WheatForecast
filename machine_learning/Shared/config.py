@@ -5,6 +5,7 @@ All paths are relative to the project root so the project can be moved.
 from __future__ import annotations
 
 import os
+import shutil
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -41,7 +42,16 @@ REPORTS = ROOT / "Reports"
 LOGS = ROOT / "Logs"
 DATABASE_DIR = ROOT / "Database"
 BACKUPS = DATABASE_DIR / "Backups"
-DB_PATH = DATABASE_DIR / "agripredict_wheat.db"
+DB_PATH = Path(os.getenv("AGRIPREDICT_DB_PATH", str(DATABASE_DIR / "agripredict_wheat.db")))
+# On read-only hosts (e.g. Vercel serverless) copy the database to writable /tmp.
+if os.getenv("VERCEL") or not os.access(str(DB_PATH), os.W_OK):
+    _tmp_db = Path("/tmp") / "agripredict_wheat.db"
+    if not _tmp_db.exists() and DB_PATH.exists():
+        try:
+            shutil.copy2(DB_PATH, _tmp_db)
+        except OSError:
+            pass
+    DB_PATH = _tmp_db
 CONFIG_DIR = ROOT / "Config"
 NOTEBOOKS = ROOT / "Machine_Learning" / "Notebooks"
 
@@ -70,7 +80,10 @@ def ensure_dirs() -> None:
     for p in (RAW, INTERIM, PROCESSED, METADATA, DATASET_TRAIN, DATASET_VALID,
               DATASET_TEST, DAILY_UPDATES, PRODUCTION, REPORTS, LOGS, DATABASE_DIR,
               BACKUPS, CONFIG_DIR, FORECAST_DIR, EDA_DIR, EVAL_DIR):
-        p.mkdir(parents=True, exist_ok=True)
+        try:
+            p.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
 
 
 def rel(path: Path) -> str:
