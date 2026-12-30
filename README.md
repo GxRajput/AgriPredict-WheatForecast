@@ -2,8 +2,6 @@
 
 Final Year Project (FYP), Faculty of Computing and Engineering, University of Layyah.
 
-- **Supervisor:** Engr. Dr. M. Faheem Khalil Paracha
-- **Team (Group 1):** Noor Ul Hassan (Group Leader), Muhammad Shoaib, Mansha Sarfraz, Muhammad Araiz
 - **Proposal submitted:** 19-10-2026
 - **Repository:** `AgriPredict-WheatForecast`
 
@@ -12,15 +10,15 @@ This repository is split into the four project modules. Work in this repository 
 
 | Folder | Module | Owner | Status |
 |---|---|---|---|
-| `machine_learning/` | Wheat price forecasting (data, models, API, dashboard) | ML and data member (Noor Ul Hassan) | Active - v1.0.0 |
-| `frontend/` | Android app (React Native, JavaScript, JSX) | Frontend member | Placeholder only |
-| `backend/` | Application backend service | Backend member | Placeholder only |
-| `database/` | Farm ERP database schema and records | Database member | Placeholder only |
+| `machine_learning/` | Wheat price forecasting (data, models, API, dashboard) | ML module | Active - v1.0.0 |
+| `frontend/` | Android app (React Native, JavaScript, JSX) | Frontend module | Placeholder only |
+| `backend/` | Application backend service | Backend module | Placeholder only |
+| `database/` | Farm ERP database schema and records | Database module | Placeholder only |
 
 ## Machine learning module (v1.0.0)
 
 - Market: **Layyah Mandi, District Layyah, Punjab, Pakistan**. Crop: **wheat**. Unit: **PKR per 40 kg**.
-- **Current price:** PKR 6,280 per 40 kg (29 Dec 2026, AgriBazaar Layyah market page).
+- **Current price:** PKR 6,400 per 40 kg (30 Dec 2026, AgriBazaar Layyah market page).
 - **Models tested:** 23 models and baselines compared on the same time-ordered data.
 - **Best model:** Gradient Boosting for both the 7-day and 30-day horizon.
 - **Forecast:** next 7 days (31 Dec 2026 to 6 Jan 2027) and next 30 days (to 29 Jan 2027).

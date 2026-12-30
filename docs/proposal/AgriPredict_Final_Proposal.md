@@ -4,18 +4,8 @@
 
 **Final Year Project Proposal**
 
-**Supervisor
-**Engr. Dr. M. Faheem Khalil Paracha
-
-**Submitted by
-**NOOR UL HASSAN
-UL-BSCSM-23-24
-MUHAMMAD SHOAIB
-UL-BSCSM-23-50
-MANSHA SARFRAZ
-UL-BSCSM-23-48
-MUHAMMAD ARAIZ
-UL-BSCSM-23-40
+**Project Modules
+**Frontend, Backend, Database, ML Model
 
 **Department of Information Technology / Computer Science
 **Faculty of Computing and Engineering

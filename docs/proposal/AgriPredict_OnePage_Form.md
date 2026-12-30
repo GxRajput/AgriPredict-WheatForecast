@@ -9,8 +9,8 @@ Ref No.: UL/FCE/FYP/ /2026 Date: 19 / 10 / 2026
 
 | **Project Title** | **AgriPredict: Crop Price Forecasting and Farm ERP** |
 | --- | --- |
-| **Detail of Project Members (Name, Registration No., Email and Group Leader Cell; 2–4 members)** | **1. Noor Ul Hassan | Reg. No: UL-BSCSM-B-23-24 | Group Leader | Email: n88908410@gmail.com | Cell: 0311-0682944** **2. Muhammad Shoaib | Reg. No: UL-BSCSM-B-23-50** **3. Mansha Sarfraz | Reg. No: UL-BSCSM-B -23-48** **4. Muhammad Araiz | Reg. No: UL-BSCSM-B-23-40** |
-| **Supervised By** | **Engr. Dr. M. Faheem Khalil Paracha** |
+| **Project Modules** | **Frontend, Backend, Database, ML Model** |
+| **Supervised By** | **Project Supervisor** |
 | **Real-World Problem (Complex Computing / NCEAC-Aligned)** | Farmers often face difficulties in getting accurate information about crop prices, weather conditions, farming expenses, and nearby buyers. Due to a lack of reliable information, they may struggle to make good decisions about growing crops, managing costs, and selling their produce at the right time. Therefore, there is a need for a smart Android application that helps farmers predict crop prices and weather conditions, calculate farming costs and profits, and find nearby buyers. |
 | **Project Description (What, How and Objectives; max. 20–25 lines)** | **What:** One native Android app built in Android Studio using React Native with JavaScript and JSX. **How:** The main price prediction model will be Amazon Chronos T5 Small, a pre trained time series model fine-tuned on available historical crop prices. Its forecasts will be compared with XGBoost and a seasonal naive baseline using chronological testing and MAE/RMSE. The app will estimate prices for the next seven and thirty days, show weather information and farmer guidance, and manage crops, expenses, sales, labor wages, and crop wise profit or loss. It will support English and Urdu, PDF and Excel reports, market rates, and nearby potential buyer search.**
 Objectives:**
@@ -45,5 +45,5 @@ Evaluation Criteria –
 
 **Date of Submission: 19-10-2026**
 
-| **SUPERVISOR SIGNATURE** **Name:** Engr. Dr. M. Faheem Khalil Paracha | **STUDENT SIGNATURES** 1. ____________________ 2. ____________________ 3. ____________________ 4. ____________________ |
+| **SUPERVISOR SIGNATURE** **Name:** ____________________ | **STUDENT SIGNATURES** 1. ____________________ 2. ____________________ 3. ____________________ 4. ____________________ |
 | --- | --- |

@@ -15,24 +15,24 @@
       }
     },
     "ridge": {
-      "MAE": 165.412,
-      "cv_MAE": 90.734,
+      "MAE": 165.18,
+      "cv_MAE": 91.99,
       "n": 12,
       "params": {
         "alpha": 30.0
       }
     },
     "lasso": {
-      "MAE": 167.687,
-      "cv_MAE": 113.644,
+      "MAE": 167.675,
+      "cv_MAE": 112.515,
       "n": 12,
       "params": {
         "alpha": 0.0003
       }
     },
     "elastic_net": {
-      "MAE": 164.637,
-      "cv_MAE": 96.523,
+      "MAE": 164.712,
+      "cv_MAE": 97.065,
       "n": 12,
       "params": {
         "alpha": 0.001,
@@ -40,50 +40,50 @@
       }
     },
     "bayesian_ridge": {
-      "MAE": 168.822,
-      "cv_MAE": 85.254,
+      "MAE": 168.756,
+      "cv_MAE": 85.364,
       "n": 12,
       "params": {}
     },
     "ard": {
-      "MAE": 248.75,
-      "cv_MAE": 93.181,
+      "MAE": 182.306,
+      "cv_MAE": 91.904,
       "n": 12,
       "params": {}
     },
     "linear_regression": {
-      "MAE": 222.635,
-      "cv_MAE": 166.581,
+      "MAE": 233.754,
+      "cv_MAE": 157.642,
       "n": 12,
       "params": {}
     },
     "huber": {
-      "MAE": 218.075,
-      "cv_MAE": 173.343,
+      "MAE": 227.265,
+      "cv_MAE": 170.953,
       "n": 12,
       "params": {
         "alpha": 0.1
       }
     },
     "sgd": {
-      "MAE": 197.367,
-      "cv_MAE": 116.31,
+      "MAE": 197.33,
+      "cv_MAE": 116.59,
       "n": 12,
       "params": {
         "alpha": 0.0001
       }
     },
     "pls": {
-      "MAE": 160.69,
-      "cv_MAE": 94.99,
+      "MAE": 160.427,
+      "cv_MAE": 96.58,
       "n": 12,
       "params": {
         "n_components": 3
       }
     },
     "svr": {
-      "MAE": 224.304,
-      "cv_MAE": 104.198,
+      "MAE": 228.789,
+      "cv_MAE": 103.257,
       "n": 12,
       "params": {
         "C": 0.1,
@@ -91,8 +91,8 @@
       }
     },
     "kernel_ridge": {
-      "MAE": 352.238,
-      "cv_MAE": 189.048,
+      "MAE": 349.741,
+      "cv_MAE": 190.545,
       "n": 12,
       "params": {
         "alpha": 0.1,
@@ -100,22 +100,22 @@
       }
     },
     "gaussian_process": {
-      "MAE": 244.588,
-      "cv_MAE": 81.295,
+      "MAE": 247.308,
+      "cv_MAE": 81.112,
       "n": 12,
       "params": {}
     },
     "knn": {
-      "MAE": 201.601,
-      "cv_MAE": 106.534,
+      "MAE": 202.505,
+      "cv_MAE": 86.137,
       "n": 12,
       "params": {
-        "n_neighbors": 5
+        "n_neighbors": 15
       }
     },
     "decision_tree": {
-      "MAE": 242.26,
-      "cv_MAE": 77.115,
+      "MAE": 229.882,
+      "cv_MAE": 75.544,
       "n": 12,
       "params": {
         "max_depth": null,
@@ -123,8 +123,8 @@
       }
     },
     "random_forest": {
-      "MAE": 214.547,
-      "cv_MAE": 74.844,
+      "MAE": 216.477,
+      "cv_MAE": 76.757,
       "n": 12,
       "params": {
         "n_estimators": 300,
@@ -133,8 +133,8 @@
       }
     },
     "extra_trees": {
-      "MAE": 202.547,
-      "cv_MAE": 97.787,
+      "MAE": 206.895,
+      "cv_MAE": 97.861,
       "n": 12,
       "params": {
         "n_estimators": 300,
@@ -143,17 +143,17 @@
       }
     },
     "bagging": {
-      "MAE": 215.171,
-      "cv_MAE": 73.772,
+      "MAE": 211.769,
+      "cv_MAE": 74.543,
       "n": 12,
       "params": {
         "n_estimators": 200,
-        "max_samples": 1.0
+        "max_samples": 0.7
       }
     },
     "adaboost": {
-      "MAE": 210.615,
-      "cv_MAE": 80.241,
+      "MAE": 213.09,
+      "cv_MAE": 79.299,
       "n": 12,
       "params": {
         "n_estimators": 200,
@@ -161,29 +161,32 @@
       }
     },
     "gradient_boosting": {
-      "MAE": 211.987,
-      "cv_MAE": 73.362,
+      "MAE": 191.549,
+      "cv_MAE": 80.283,
       "n": 12,
       "params": {
         "n_estimators": 100,
         "learning_rate": 0.05,
-        "max_depth": 2
+        "max_depth": 4,
+        "min_samples_leaf": 8,
+        "subsample": 0.8
       }
     },
     "hist_gradient_boosting": {
-      "MAE": 187.934,
-      "cv_MAE": 85.032,
+      "MAE": 178.16,
+      "cv_MAE": 81.674,
       "n": 12,
       "params": {
-        "max_iter": 300,
-        "learning_rate": 0.05,
-        "max_depth": 4,
+        "max_iter": 400,
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "min_samples_leaf": 20,
         "l2_regularization": 1.0
       }
     },
     "mlp": {
-      "MAE": 467.75,
-      "cv_MAE": 181.651,
+      "MAE": 457.61,
+      "cv_MAE": 196.969,
       "n": 12,
       "params": {
         "hidden_layer_sizes": [
@@ -209,24 +212,24 @@
       }
     },
     "ridge": {
-      "MAE": 169.907,
-      "cv_MAE": 116.273,
+      "MAE": 174.726,
+      "cv_MAE": 116.41,
       "n": 12,
       "params": {
         "alpha": 100.0
       }
     },
     "lasso": {
-      "MAE": 178.577,
-      "cv_MAE": 113.904,
+      "MAE": 182.826,
+      "cv_MAE": 114.006,
       "n": 12,
       "params": {
         "alpha": 0.01
       }
     },
     "elastic_net": {
-      "MAE": 230.57,
-      "cv_MAE": 120.347,
+      "MAE": 230.05,
+      "cv_MAE": 119.882,
       "n": 12,
       "params": {
         "alpha": 0.01,
@@ -234,50 +237,50 @@
       }
     },
     "bayesian_ridge": {
-      "MAE": 267.842,
-      "cv_MAE": 130.713,
+      "MAE": 269.134,
+      "cv_MAE": 128.671,
       "n": 12,
       "params": {}
     },
     "ard": {
       "MAE": 284.459,
-      "cv_MAE": 163.087,
+      "cv_MAE": 156.435,
       "n": 12,
       "params": {}
     },
     "linear_regression": {
-      "MAE": 296.747,
-      "cv_MAE": 130.547,
+      "MAE": 296.893,
+      "cv_MAE": 130.291,
       "n": 12,
       "params": {}
     },
     "huber": {
-      "MAE": 299.042,
-      "cv_MAE": 139.591,
+      "MAE": 298.921,
+      "cv_MAE": 138.295,
       "n": 12,
       "params": {
-        "alpha": 0.1
+        "alpha": 0.01
       }
     },
     "sgd": {
-      "MAE": 159.504,
-      "cv_MAE": 185.532,
+      "MAE": 159.72,
+      "cv_MAE": 185.108,
       "n": 12,
       "params": {
         "alpha": 0.01
       }
     },
     "pls": {
-      "MAE": 214.168,
-      "cv_MAE": 137.285,
+      "MAE": 219.725,
+      "cv_MAE": 141.815,
       "n": 12,
       "params": {
         "n_components": 1
       }
     },
     "svr": {
-      "MAE": 269.297,
-      "cv_MAE": 147.237,
+      "MAE": 269.67,
+      "cv_MAE": 148.42,
       "n": 12,
       "params": {
         "C": 0.1,
@@ -285,8 +288,8 @@
       }
     },
     "kernel_ridge": {
-      "MAE": 785.873,
-      "cv_MAE": 361.61,
+      "MAE": 776.489,
+      "cv_MAE": 363.543,
       "n": 12,
       "params": {
         "alpha": 0.1,
@@ -294,21 +297,21 @@
       }
     },
     "gaussian_process": {
-      "MAE": 183.664,
-      "cv_MAE": 137.144,
+      "MAE": 185.865,
+      "cv_MAE": 137.337,
       "n": 12,
       "params": {}
     },
     "knn": {
-      "MAE": 179.195,
-      "cv_MAE": 129.278,
+      "MAE": 187.127,
+      "cv_MAE": 130.55,
       "n": 12,
       "params": {
-        "n_neighbors": 9
+        "n_neighbors": 15
       }
     },
     "decision_tree": {
-      "MAE": 153.143,
+      "MAE": 145.708,
       "cv_MAE": 125.891,
       "n": 12,
       "params": {
@@ -317,8 +320,8 @@
       }
     },
     "random_forest": {
-      "MAE": 134.019,
-      "cv_MAE": 104.976,
+      "MAE": 135.115,
+      "cv_MAE": 106.435,
       "n": 12,
       "params": {
         "n_estimators": 300,
@@ -327,18 +330,18 @@
       }
     },
     "extra_trees": {
-      "MAE": 179.496,
-      "cv_MAE": 113.305,
+      "MAE": 186.967,
+      "cv_MAE": 112.961,
       "n": 12,
       "params": {
         "n_estimators": 300,
-        "max_depth": null,
+        "max_depth": 8,
         "min_samples_leaf": 2
       }
     },
     "bagging": {
-      "MAE": 134.858,
-      "cv_MAE": 103.107,
+      "MAE": 135.078,
+      "cv_MAE": 104.762,
       "n": 12,
       "params": {
         "n_estimators": 200,
@@ -346,8 +349,8 @@
       }
     },
     "adaboost": {
-      "MAE": 134.764,
-      "cv_MAE": 140.703,
+      "MAE": 132.948,
+      "cv_MAE": 145.07,
       "n": 12,
       "params": {
         "n_estimators": 200,
@@ -355,35 +358,38 @@
       }
     },
     "gradient_boosting": {
-      "MAE": 98.847,
-      "cv_MAE": 97.112,
+      "MAE": 99.443,
+      "cv_MAE": 100.541,
       "n": 12,
       "params": {
         "n_estimators": 300,
-        "learning_rate": 0.05,
-        "max_depth": 3
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "min_samples_leaf": 4,
+        "subsample": 1.0
       }
     },
     "hist_gradient_boosting": {
-      "MAE": 125.733,
-      "cv_MAE": 103.419,
+      "MAE": 107.82,
+      "cv_MAE": 99.745,
       "n": 12,
       "params": {
-        "max_iter": 300,
-        "learning_rate": 0.05,
-        "max_depth": 6,
-        "l2_regularization": 2.0
+        "max_iter": 400,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0
       }
     },
     "mlp": {
-      "MAE": 402.491,
-      "cv_MAE": 281.036,
+      "MAE": 426.985,
+      "cv_MAE": 217.668,
       "n": 12,
       "params": {
         "hidden_layer_sizes": [
           32
         ],
-        "alpha": 0.01
+        "alpha": 1.0
       }
     }
   }

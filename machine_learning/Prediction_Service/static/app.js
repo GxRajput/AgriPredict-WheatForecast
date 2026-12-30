@@ -18,6 +18,7 @@
     chartHorizon: 7,
     forecastHorizon: 7,
     historyRange: "90",
+    historyHorizon: 7,
     errors: [],
   };
 
@@ -236,10 +237,13 @@
     }
 
     const actualHist = historySlice(state.historyRange).map((r) => ({ date: r.date, price: r.price_40kg }));
-    drawChart("history-chart", { actual: actualHist, forecast: [] });
+    const fcHist = state.historyHorizon === 7
+      ? ((state.f7 && state.f7.forecast) || [])
+      : ((state.f30 && state.f30.forecast) || []);
+    drawChart("history-chart", { actual: actualHist, forecast: fcHist });
     const hNote = $("history-chart-note");
     if (hNote) {
-      hNote.textContent = actualHist.length + " verified quotes plotted. Gaps are real: prices are reported on market days only.";
+      hNote.textContent = actualHist.length + " verified quotes plotted. Gaps are real: prices are reported on market days only. Dashed line = forecast for the next " + state.historyHorizon + " days.";
     }
   }
 
@@ -263,7 +267,8 @@
     if (latest) {
       $("kpi-latest").textContent = pkr(latest.price_40kg, 0);
       const age = Number(latest.days_since_latest);
-      const badge = age <= 1 ? '<span class="badge">latest</span>'
+      const badge = age === 0 ? '<span class="badge">today</span>'
+        : age === 1 ? '<span class="badge">1 day old</span>'
         : age <= 7 ? '<span class="badge">' + age + ' days old</span>'
         : '<span class="badge warn">' + age + ' days old</span>';
       $("kpi-latest-sub").innerHTML = "on " + esc(shortDate(latest.date)) + " · " + esc(latest.source || "market source") + " " + badge;
@@ -322,7 +327,7 @@
       if (latest) {
         const age = Number(latest.days_since_latest);
         html += statHTML("Current price", pkr(latest.price_40kg, 0), esc(shortDate(latest.date)) + " · " +
-          (age <= 1 ? "today's latest" : age + " days ago"));
+          (age === 0 ? "today's latest" : age + (age === 1 ? " day ago" : " days ago")));
       }
       html += statHTML("Service", "Online", "Uptime " + Math.round(st.uptime_sec || 0) + " s") +
         statHTML("Database", esc(st.engine.database || "unknown"), esc((st.engine.observations || 0) + " verified quotes"));
@@ -451,6 +456,7 @@
     const rows = [
       ["Observations (n)", "n", 0], ["MAE (PKR/40kg)", "MAE", 0], ["RMSE (PKR/40kg)", "RMSE", 0],
       ["Error % (MAPE)", "MAPE_pct", 2], ["Bias (PKR)", "Mean_Forecast_Bias", 0],
+      ["R2 score", "R2", 2], ["Directional accuracy (%)", "Directional_Accuracy_pct", 1],
     ];
     const body = $("metrics-body");
     if (card && card.test_metrics) {
@@ -460,6 +466,32 @@
       }).join("");
     } else {
       body.innerHTML = '<tr><td colspan="3" class="muted">Model card is not available.</td></tr>';
+    }
+
+    // Accuracy and training data summary (dashboard card)
+    const acc = $("accuracy-stats");
+    if (acc) {
+      if (card && card.test_metrics) {
+        const t7 = card.test_metrics.h7 || {}, t30 = card.test_metrics.h30 || {};
+        const tp = card.training_period || {}, te = card.test_period || {};
+        acc.innerHTML =
+          statHTML("7-day accuracy", "MAPE " + num(t7.MAPE_pct, 2) + "%", "MAE " + pkr(t7.MAE, 0) + " per 40 kg") +
+          statHTML("30-day accuracy", "MAPE " + num(t30.MAPE_pct, 2) + "%", "MAE " + pkr(t30.MAE, 0) + " per 40 kg") +
+          statHTML("Training data", esc((tp.start || "—") + " → " + (tp.end || "—")), "Layyah Mandi wheat only · PKR per 40 kg · " + (card.features ? card.features.length : 0) + " input features") +
+          statHTML("Test data (unseen)", esc((te.start || "—") + " → " + (te.end || "—")), (te.observed || 0) + " quotes kept out of training");
+      } else {
+        acc.innerHTML = '<p class="muted">Model card is not available.</p>';
+      }
+    }
+
+    const rankNote = $("rank-note");
+    if (rankNote && card && card.top_models) {
+      const t7 = (card.top_models.h7 || [])[0], t30 = (card.top_models.h30 || [])[0];
+      if (t7 && t30) {
+        rankNote.textContent = card.n_models_tested + " models were trained on the same data and scored with the same time check. " +
+          (t7.label || t7.model) + " had the lowest error for the 7-day horizon (PKR " + num(t7.cv_MAE, 1) + ") and for the 30-day horizon (PKR " + num(t30.cv_MAE, 1) + "). " +
+          "Lower error is better, so this model is used for both forecasts.";
+      }
     }
 
     const limits = $("model-limits");
@@ -622,6 +654,13 @@
       if (!btn) return;
       state.historyRange = btn.dataset.range;
       selectRange("#history-range", state.historyRange);
+      renderCharts();
+    });
+    $("history-horizon").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button");
+      if (!btn) return;
+      state.historyHorizon = parseInt(btn.dataset.horizon, 10);
+      document.querySelectorAll("#history-horizon button").forEach((b) => b.classList.toggle("active", b === btn));
       renderCharts();
     });
     $("forecast-horizon").addEventListener("click", (ev) => {

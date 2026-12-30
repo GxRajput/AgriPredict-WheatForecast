@@ -1,7 +1,5 @@
 # AgriPredict Machine Learning Module - Layyah Mandi Wheat Forecast
 
-Module owner: Noor Ul Hassan (ML and data member). University of Layyah FYP.
-
 Wheat wholesale price forecasting for **Layyah Mandi, District Layyah, Punjab, Pakistan**.
 Unit: **PKR per 40 kg**. Horizons: **next 7 days and next 30 days**.
 
@@ -9,13 +7,13 @@ Unit: **PKR per 40 kg**. Horizons: **next 7 days and next 30 days**.
 
 | Item | Value |
 |---|---|
-| Current price | PKR 6,280 per 40 kg (29 Dec 2026, AgriBazaar Pakistan Layyah page) |
-| Data held | 250 quotes stored, 242 valid, 8 flagged outliers |
+| Current price | PKR 6,400 per 40 kg (30 Dec 2026, AgriBazaar Pakistan Layyah page) |
+| Data held | 251 quotes stored, 243 valid, 8 flagged outliers |
 | Price sources | AMIS Punjab official daily list + AgriBazaar Layyah market page |
 | Models compared | 23 models and baselines on the same time-ordered data |
 | Best model (7-day and 30-day) | Gradient Boosting |
-| 7-day forecast | 31 Dec 2026 to 6 Jan 2027, average PKR 6,309 (+0.80%) |
-| 30-day forecast | 31 Dec 2026 to 29 Jan 2027, average PKR 6,399 (+3.76%), end PKR 6,516 |
+| 7-day forecast | 31 Dec 2026 to 6 Jan 2027, average PKR 6,398 (-0.06%) |
+| 30-day forecast | 31 Dec 2026 to 29 Jan 2027, average PKR 6,448 (+1.94%), end PKR 6,524 |
 | Automatic daily update | Collect, save, retrain on new price, refresh forecasts |
 | Tests | 33 pytest tests pass |
 
