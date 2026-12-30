@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriPredict · Layyah Mandi Wheat Forecast</title>
+  <meta name="description" content="Wheat wholesale price forecast for Layyah Mandi, District Layyah, Punjab, Pakistan. 7-day and 30-day horizons.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🌾</div>
+      <div>
+        <h1>AgriPredict <span>Wheat Forecast ML</span></h1>
+        <p>Layyah Mandi · District Layyah · Punjab, Pakistan</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Main sections">
+      <button type="button" data-tab="dashboard" class="tab-btn active">Dashboard</button>
+      <button type="button" data-tab="forecast" class="tab-btn">Forecasts</button>
+      <button type="button" data-tab="history" class="tab-btn">History</button>
+      <button type="button" data-tab="model" class="tab-btn">Model &amp; Data</button>
+    </nav>
+    <div class="top-meta">
+      <span class="live"><span class="dot" id="live-dot"></span><span id="as-of">Loading…</span></span>
+    </div>
+  </header>
+
+  <main>
+    <div id="banner" class="banner hidden" role="alert"></div>
+    <div class="scope-strip">
+      <span>🌾 Crop: <strong>Wheat only</strong></span>
+      <span>📍 Market: <strong>Layyah Mandi only</strong></span>
+      <span>💱 Unit: <strong>PKR per 40 kg</strong></span>
+      <span>📅 Horizons: <strong>Next 7 and 30 days</strong></span>
+      <span>🏛️ Sources: <strong>AMIS Punjab + AgriBazaar</strong></span>
+      <span class="refresh-wrap"><button type="button" class="btn-small" id="refresh-btn">Refresh</button></span>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="kpi-grid">
+        <article class="card kpi">
+          <div class="kpi-label">Current price</div>
+          <div class="kpi-value" id="kpi-latest">—</div>
+          <div class="kpi-sub" id="kpi-latest-sub">Loading…</div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-label">Next 7 days · average</div>
+          <div class="kpi-value" id="kpi-f7">—</div>
+          <div class="kpi-sub" id="kpi-f7-sub">Loading…</div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-label">Next 30 days · average</div>
+          <div class="kpi-value" id="kpi-f30">—</div>
+          <div class="kpi-sub" id="kpi-f30-sub">Loading…</div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-label">Best models used</div>
+          <div class="kpi-value" id="kpi-model">—</div>
+          <div class="kpi-sub" id="kpi-model-sub">Loading…</div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Price history and forecast</h2>
+              <p class="muted" id="chart-note">Verified Layyah wheat quotes (PKR per 40 kg)</p>
+            </div>
+            <div class="chart-controls">
+              <div class="seg" id="chart-range" role="group" aria-label="How many past quotes to show">
+                <button type="button" data-range="30" title="Show the last 30 verified quotes">Last 30</button>
+                <button type="button" data-range="90" class="active" title="Show the last 90 verified quotes">Last 90</button>
+                <button type="button" data-range="all" title="Show all verified quotes since 2007">All</button>
+              </div>
+              <div class="seg" id="chart-horizon" role="group" aria-label="Forecast horizon">
+                <button type="button" data-horizon="7" class="active" title="Show the next 7 days forecast">+7 days</button>
+                <button type="button" data-horizon="30" title="Show the next 30 days forecast">+30 days</button>
+              </div>
+            </div>
+          </div>
+          <div id="chart-wrap" class="chart-wrap">
+            <svg id="chart" viewBox="0 0 920 350" role="img" aria-label="History and forecast chart"></svg>
+          </div>
+          <div class="legend">
+            <span><i class="sw actual"></i>Actual price</span>
+            <span><i class="sw forecast"></i>Forecast</span>
+            <span><i class="sw band"></i>95% range</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Next 7 days</h2>
+              <p class="muted" id="mini7-note">Daily predicted price</p>
+            </div>
+          </div>
+          <div class="table-scroll short">
+            <table class="data-table">
+              <thead><tr><th>Day</th><th>Date</th><th class="num">Price</th><th class="num">Change</th></tr></thead>
+              <tbody id="mini7-body"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="factor-preview">
+            <h3>What moves the 7-day forecast</h3>
+            <ul class="contrib-list" id="dash-factors"><li class="muted">Loading…</li></ul>
+            <p class="muted small-note">PKR per 40 kg added or removed by each factor. Factors are model signals, not proven causes.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head"><div><h2>30-day outlook</h2><p class="muted" id="outlook30-note">Summary of the 30-day forecast</p></div></div>
+          <div class="stat-grid" id="outlook30-stats"><p class="muted">Loading…</p></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>Data and service health</h2><p class="muted">Live status of the price database</p></div></div>
+          <div class="stat-grid" id="health-stats"><p class="muted">Loading…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FORECASTS ================= -->
+    <section id="tab-forecast" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Forecasts</h2>
+          <p class="muted">Each day shows the predicted price, the change from the current price, and the 95% range.</p>
+        </div>
+        <div class="seg big" id="forecast-horizon" role="group" aria-label="Forecast horizon">
+          <button type="button" data-horizon="7" class="active">Next 7 days</button>
+          <button type="button" data-horizon="30">Next 30 days</button>
+        </div>
+      </div>
+      <div id="forecast-warnings" class="banner warn hidden"></div>
+      <div class="stat-grid four" id="forecast-stats"></div>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="forecast-table-title">7-day forecast</h2>
+            <p class="muted" id="forecast-table-sub"></p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Day</th><th>Date</th><th class="num">Predicted price</th>
+                <th class="num">Change (PKR)</th><th class="num">Change (%)</th>
+                <th class="num">95% low</th><th class="num">95% high</th>
+              </tr>
+            </thead>
+            <tbody id="forecast-body"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      <div class="grid-2">
+        <article class="card">
+          <h2>Range of uncertainty</h2>
+          <div id="uncertainty-box" class="muted">Loading…</div>
+        </article>
+        <article class="card">
+          <h2>How to read the forecast</h2>
+          <ul class="plain-list muted">
+            <li>Today's latest known price is the starting point. Forecast dates run from tomorrow up to 7 or 30 days ahead.</li>
+            <li>The 95% range comes from past forecast errors. Big shocks (policy, weather, strikes) are not in the data.</li>
+            <li>Forecast prices stay inside the largest 7-day and 30-day price moves seen in history.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section id="tab-history" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Price history</h2>
+          <p class="muted">Verified Layyah wheat quotes, PKR per 40 kg. Outlier entries are excluded. Newest quotes come from the AgriBazaar Layyah page where AMIS has no report.</p>
+        </div>
+      </div>
+      <div class="stat-grid four" id="history-stats"></div>
+      <article class="card chart-card">
+        <div class="card-head">
+          <div><h2>Verified quotes</h2><p class="muted" id="history-chart-note"></p></div>
+          <div class="seg" id="history-range" role="group" aria-label="How many past quotes to show">
+            <button type="button" data-range="30" title="Show the last 30 verified quotes">Last 30</button>
+            <button type="button" data-range="90" class="active" title="Show the last 90 verified quotes">Last 90</button>
+            <button type="button" data-range="all" title="Show all verified quotes since 2007">All</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="history-chart" viewBox="0 0 920 350" role="img" aria-label="Historical price chart"></svg>
+        </div>
+        <div class="legend"><span><i class="sw actual"></i>Actual price</span></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <div><h2>Recent quotes</h2><p class="muted">Newest first · up to 100 rows shown</p></div>
+        </div>
+        <div class="table-scroll tall">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th class="num">Price (PKR/40kg)</th><th class="num">Min</th><th class="num">Max</th><th>Source</th></tr></thead>
+            <tbody id="history-body"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= MODEL & DATA ================= -->
+    <section id="tab-model" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Model and data</h2>
+          <p class="muted">All models were trained on the same Layyah wheat data and compared. The best one per horizon is used.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h2>Models in use</h2>
+          <div id="model-summary" class="stat-grid"><p class="muted">Loading…</p></div>
+          <h3>Error on unseen test quotes (Sep 2026)</h3>
+          <p class="muted">Lower is better. Unit: PKR per 40 kg. n = 15 quotes.</p>
+          <div class="table-scroll short">
+            <table class="data-table">
+              <thead><tr><th>Metric</th><th class="num">7-day model</th><th class="num">30-day model</th></tr></thead>
+              <tbody id="metrics-body"><tr><td colspan="3" class="muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <h3>Notes</h3>
+          <ul class="plain-list muted" id="model-limits"></ul>
+        </article>
+        <article class="card">
+          <h2>Top 3 models per horizon</h2>
+          <p class="muted">Ranked by rolling time-check error (4 time-ordered folds). Lower is better.</p>
+          <h3>7-day horizon</h3>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Model</th><th class="num">Error (PKR)</th></tr></thead>
+            <tbody id="top7-body"><tr><td colspan="3" class="muted">Loading…</td></tr></tbody>
+          </table>
+          <h3>30-day horizon</h3>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Model</th><th class="num">Error (PKR)</th></tr></thead>
+            <tbody id="top30-body"><tr><td colspan="3" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>All models compared</h2>
+            <p class="muted" id="all-models-note">Time check = rolling error on older data · Test = unseen last period · Lower is better (PKR per 40 kg)</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Model</th><th class="num">7-day time check</th><th class="num">7-day test</th>
+                <th class="num">30-day time check</th><th class="num">30-day test</th></tr>
+            </thead>
+            <tbody id="all-models-body"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      <div class="grid-2">
+        <article class="card">
+          <h2>Data quality</h2>
+          <div id="quality-stats" class="stat-grid"><p class="muted">Loading…</p></div>
+          <h3>Recent quality problems</h3>
+          <div class="table-scroll short">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Severity</th></tr></thead>
+              <tbody id="problems-body"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Daily update</h2>
+          <p class="muted" id="auto-note">Each day the app fetches the newest Layyah wheat quotes, saves them, teaches the models the new price, and refreshes the 7-day and 30-day forecasts.</p>
+          <div id="system-box" class="stat-grid"><p class="muted">Loading…</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>AgriPredict Wheat Forecast ML</strong> · Wheat and Layyah Mandi only · PKR per 40 kg</p>
+    <p>Prices: AMIS Punjab official daily list and AgriBazaar Layyah market page. Forecasts are statistical estimates, not market advice.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

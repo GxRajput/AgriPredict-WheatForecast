@@ -1,0 +1,18 @@
+# Render Blueprint (https://render.com) for AgriPredict Wheat Forecast ML web GUI + API.
+# Use this file inside a Git repository that also contains the runtime artifacts:
+#   Database/agripredict_wheat.db
+#   Machine_Learning/Models/Production/*.joblib
+#   Machine_Learning/Data/Processed/layyah_wheat_features.csv
+# The script Scripts/build_deploy_bundle.py creates a ready folder with these files.
+services:
+  - type: web
+    name: agripredict-wheat-forecast
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-service.txt
+    startCommand: uvicorn Prediction_Service.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.11
+      - key: AGRIPREDICT_ALLOWED_ORIGINS
+        value: ""

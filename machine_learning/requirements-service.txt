@@ -1,0 +1,5 @@
+# Lightweight prediction service (includes core for the forecasting engine)
+-r requirements.txt
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
